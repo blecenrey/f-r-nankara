@@ -2824,6 +2824,104 @@
   });
   setInterval(checkUpdates, 20000);
 })();
+</script<script>
+(() => {
+  const SB_URL = "https://gvjigpwvvgigpottessr.supabase.co";
+  const SB_KEY = "sb_publishable_ez32Iab1j-QKOBAjkZJJ-g_EOmurgTm";
+  const SB_ROW_ID = "default";
+  const STATE_KEY = "firin_ankara_state_v4";
+
+  let pushTimer = null;
+  let lastStamp = "";
+  let applyingCloud = false;
+  let isPushing = false;
+
+  const origSetItem = localStorage.setItem.bind(localStorage);
+
+  async function pullCloud() {
+    const r = await fetch(
+      `${SB_URL}/rest/v1/firin_state?id=eq.${encodeURIComponent(SB_ROW_ID)}&select=payload,updated_at`,
+      { headers: { apikey: SB_KEY } }
+    );
+    if (!r.ok) return null;
+    const rows = await r.json();
+    return rows && rows[0] ? rows[0] : null;
+  }
+
+  async function pushCloud(payloadObj) {
+    isPushing = true;
+    try {
+      const stamp = new Date().toISOString();
+      const r = await fetch(`${SB_URL}/rest/v1/firin_state?on_conflict=id`, {
+        method: "POST",
+        headers: {
+          apikey: SB_KEY,
+          "Content-Type": "application/json",
+          Prefer: "resolution=merge-duplicates,return=minimal"
+        },
+        body: JSON.stringify([{ id: SB_ROW_ID, payload: payloadObj, updated_at: stamp }])
+      });
+      if (r.ok) lastStamp = stamp;
+    } finally {
+      setTimeout(() => { isPushing = false; }, 1200);
+    }
+  }
+
+  localStorage.setItem = function(key, value) {
+    origSetItem(key, value);
+    if (applyingCloud || key !== STATE_KEY) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(async () => {
+      try {
+        await pushCloud(JSON.parse(value));
+      } catch (_) {}
+    }, 500);
+  };
+
+  async function syncNow() {
+    if (isPushing || pushTimer) return;
+    const row = await pullCloud();
+    if (!row || !row.payload || !Object.keys(row.payload).length) return;
+    const cloudJson = JSON.stringify(row.payload);
+    const localJson = localStorage.getItem(STATE_KEY);
+    if (row.updated_at !== lastStamp && cloudJson !== localJson) {
+      lastStamp = row.updated_at;
+      applyingCloud = true;
+      origSetItem(STATE_KEY, cloudJson);
+      applyingCloud = false;
+      location.reload();
+    }
+  }
+
+  window.FirinCloud = { pullCloud, pushCloud, syncNow };
+
+  (async () => {
+    const row = await pullCloud();
+    const localJson = localStorage.getItem(STATE_KEY);
+    if (row && row.payload && Object.keys(row.payload).length) {
+      const cloudJson = JSON.stringify(row.payload);
+      lastStamp = row.updated_at || "";
+      if (cloudJson !== localJson) {
+        applyingCloud = true;
+        origSetItem(STATE_KEY, cloudJson);
+        applyingCloud = false;
+        if (!sessionStorage.getItem("firin_synced_once")) {
+          sessionStorage.setItem("firin_synced_once", "1");
+          location.reload();
+          return;
+        }
+      }
+    } else if (localJson) {
+      await pushCloud(JSON.parse(localJson));
+    }
+    sessionStorage.removeItem("firin_synced_once");
+  })();
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) syncNow();
+  });
+  setInterval(syncNow, 15000);
+})();
 </script>
 </body>
 </html>
