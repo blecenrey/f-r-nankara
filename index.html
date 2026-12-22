@@ -2528,16 +2528,54 @@
   const SB_KEY = "sb_publishable_lpPGYHPFAvPUkfNIy7mgwQ_g0QAiaEB";
   const SB_ROW_ID = "default";
 
-  async function pullCloud() {
-    const r = await fetch(`${SB_URL}/rest/v1/firin_state?id=eq.${SB_ROW_ID}&select=payload,updated_at`, {
-      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
-    });
-    if (!r.ok) return null;
-    const rows = await r.json();
-    return rows?.[0] || null;
+  let pushTimer = null;
+  let lastCloudStamp = "";
+  let applyingCloud = false;
+  let detectedKey = null;
+
+  const origSetItem = localStorage.setItem.bind(localStorage);
+
+  function isAppStateValue(val) {
+    if (!val || val.length < 20 || val[0] !== "{") return false;
+    try {
+      const obj = JSON.parse(val);
+      return Boolean(obj && (obj.customers || obj.markets || obj.transactions || obj.products || obj.undoStack));
+    } catch (_) {
+      return false;
+    }
   }
 
-  async function pushCloud(payload) {
+  function resolveStateKey(candidateKey) {
+    if (detectedKey) return detectedKey;
+    if (candidateKey && isAppStateValue(localStorage.getItem(candidateKey))) {
+      detectedKey = candidateKey;
+      return detectedKey;
+    }
+    for (const k of Object.keys(localStorage)) {
+      if (isAppStateValue(localStorage.getItem(k))) {
+        detectedKey = k;
+        return detectedKey;
+      }
+    }
+    return candidateKey || "firin_ankara_v1";
+  }
+
+  async function pullCloud() {
+    const r = await fetch(
+      `${SB_URL}/rest/v1/firin_state?id=eq.${encodeURIComponent(SB_ROW_ID)}&select=payload,updated_at`,
+      {
+        headers: {
+          apikey: SB_KEY,
+          Authorization: `Bearer ${SB_KEY}`
+        }
+      }
+    );
+    if (!r.ok) return null;
+    const rows = await r.json();
+    return rows && rows[0] ? rows[0] : null;
+  }
+
+  async function pushCloud(payloadObj) {
     await fetch(`${SB_URL}/rest/v1/firin_state?on_conflict=id`, {
       method: "POST",
       headers: {
@@ -2546,11 +2584,89 @@
         "Content-Type": "application/json",
         Prefer: "resolution=merge-duplicates,return=minimal"
       },
-      body: JSON.stringify([{ id: SB_ROW_ID, payload, updated_at: new Date().toISOString() }])
+      body: JSON.stringify([
+        {
+          id: SB_ROW_ID,
+          payload: payloadObj,
+          updated_at: new Date().toISOString()
+        }
+      ])
     });
   }
 
-  window.FirinCloud = { pullCloud, pushCloud };
+  localStorage.setItem = function(key, value) {
+    origSetItem(key, value);
+    if (applyingCloud) return;
+    if (!isAppStateValue(value)) return;
+
+    const stateKey = resolveStateKey(key);
+    if (key !== stateKey) return;
+
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(async () => {
+      try {
+        await pushCloud(JSON.parse(value));
+      } catch (_) {}
+    }, 500);
+  };
+
+  async function initialSync() {
+    try {
+      const row = await pullCloud();
+      const cloudPayload = row && row.payload;
+      const hasCloudData = cloudPayload && typeof cloudPayload === "object" && Object.keys(cloudPayload).length > 0;
+      const localKey = resolveStateKey(null);
+      const localVal = localStorage.getItem(localKey);
+
+      if (hasCloudData) {
+        const cloudJson = JSON.stringify(cloudPayload);
+        lastCloudStamp = row.updated_at || "";
+        if (cloudJson !== localVal) {
+          applyingCloud = true;
+          origSetItem(localKey, cloudJson);
+          applyingCloud = false;
+          if (!sessionStorage.getItem("firin_cloud_reloaded")) {
+            sessionStorage.setItem("firin_cloud_reloaded", "1");
+            location.reload();
+            return;
+          }
+        }
+      } else if (localVal && isAppStateValue(localVal)) {
+        await pushCloud(JSON.parse(localVal));
+      }
+      sessionStorage.removeItem("firin_cloud_reloaded");
+    } catch (_) {
+      applyingCloud = false;
+    }
+  }
+
+  async function checkUpdates() {
+    try {
+      const row = await pullCloud();
+      if (!row || !row.updated_at || row.updated_at === lastCloudStamp) return;
+      if (!row.payload || !Object.keys(row.payload).length) return;
+
+      const localKey = resolveStateKey(null);
+      const cloudJson = JSON.stringify(row.payload);
+      if (cloudJson !== localStorage.getItem(localKey)) {
+        lastCloudStamp = row.updated_at;
+        applyingCloud = true;
+        origSetItem(localKey, cloudJson);
+        applyingCloud = false;
+        location.reload();
+      }
+    } catch (_) {
+      applyingCloud = false;
+    }
+  }
+
+  window.FirinCloud = { pullCloud, pushCloud, initialSync, checkUpdates };
+
+  initialSync();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkUpdates();
+  });
+  setInterval(checkUpdates, 20000);
 })();
 </script>
 </body>
