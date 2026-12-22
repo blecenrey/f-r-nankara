@@ -2522,5 +2522,36 @@
             updateAuthUI();
         })();
     </script>
+    <script>
+(() => {
+  const SB_URL = "https://gmyjcbrabwzlwhilbhwz.supabase.co";
+  const SB_KEY = "sb_publishable_lpPGYHPFAvPUkfNIy7mgwQ_g0QAiaEB";
+  const SB_ROW_ID = "default";
+
+  async function pullCloud() {
+    const r = await fetch(`${SB_URL}/rest/v1/firin_state?id=eq.${SB_ROW_ID}&select=payload,updated_at`, {
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+    });
+    if (!r.ok) return null;
+    const rows = await r.json();
+    return rows?.[0] || null;
+  }
+
+  async function pushCloud(payload) {
+    await fetch(`${SB_URL}/rest/v1/firin_state?on_conflict=id`, {
+      method: "POST",
+      headers: {
+        apikey: SB_KEY,
+        Authorization: `Bearer ${SB_KEY}`,
+        "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates,return=minimal"
+      },
+      body: JSON.stringify([{ id: SB_ROW_ID, payload, updated_at: new Date().toISOString() }])
+    });
+  }
+
+  window.FirinCloud = { pullCloud, pushCloud };
+})();
+</script>
 </body>
 </html>
