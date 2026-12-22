@@ -3,17 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Fırın Ankara">
-    <!-- Favicon & iOS Ana Ekran İkonu (Inline SVG Data URI) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='96' fill='%23FAF7F2' stroke='%23C8AA82' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='88' fill='none' stroke='%23C8AA82' stroke-width='1.5' stroke-dasharray='6 4'/%3E%3Cpath d='M42 96 L48 96 L48 76 L72 76 L72 96 L78 96 L78 86 L92 86 L94 56 L96 42 L100 32 L104 42 L106 56 L108 86 L118 86 L118 78 L124 72 L132 72 L138 78 L138 86 L146 86 L146 96 L158 96 L158 100 L42 100 Z' fill='%233E2A19'/%3E%3Crect x='26' y='102' width='148' height='26' rx='6' fill='%23E8D9C3' stroke='%23C8AA82' stroke-width='2'/%3E%3Ctext x='100' y='120' text-anchor='middle' font-family='Georgia,serif' font-size='15' font-weight='bold' fill='%233E2A19'%3EFIRIN ANKARA%3C/text%3E%3Ctext x='100' y='143' text-anchor='middle' font-family='Georgia,serif' font-size='11' font-weight='bold' fill='%233E2A19'%3E%E2%80%94 since 1996 %E2%80%94%3C/text%3E%3Ctext x='100' y='162' text-anchor='middle' font-family='sans-serif' font-size='9' font-weight='bold' fill='%235A3E27' letter-spacing='1'%3EEKME%C4%9E%C4%B0N BA%C5%9EKENT%C4%B0%3C/text%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='96' fill='%23FAF7F2' stroke='%23C8AA82' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='88' fill='none' stroke='%23C8AA82' stroke-width='1.5' stroke-dasharray='6 4'/%3E%3Cpath d='M42 96 L48 96 L48 76 L72 76 L72 96 L78 96 L78 86 L92 86 L94 56 L96 42 L100 32 L104 42 L106 56 L108 86 L118 86 L118 78 L124 72 L132 72 L138 78 L138 86 L146 86 L146 96 L158 96 L158 100 L42 100 Z' fill='%233E2A19'/%3E%3Crect x='26' y='102' width='148' height='26' rx='6' fill='%23E8D9C3' stroke='%23C8AA82' stroke-width='2'/%3E%3Ctext x='100' y='120' text-anchor='middle' font-family='Georgia,serif' font-size='15' font-weight='bold' fill='%233E2A19'%3EFIRIN ANKARA%3C/text%3E%3Ctext x='100' y='143' text-anchor='middle' font-family='Georgia,serif' font-size='11' font-weight='bold' fill='%233E2A19'%3E%E2%80%94 since 1996 %E2%80%94%3C/text%3E%3Ctext x='100' y='162' text-anchor='middle' font-family='sans-serif' font-size='9' font-weight='bold' fill='%235A3E27' letter-spacing='1'%3EEKME%C4%9E%C4%B0N BA%C5%9EKENT%C4%B0%3C/text%3E%3C/svg%3E">
     <title>Fırın Ankara | Güncel & Total Takip</title>
     <style>
-        /* =========================================================
-           FIRIN ANKARA - KURUMSAL RENK PALETİ & TEMEL STİLLER
-           ========================================================= */
         :root {
             --bg: #FAF7F2;
             --card: #FFFFFF;
@@ -60,7 +57,6 @@
             line-height: 1.45;
         }
 
-        /* Üst Başlık (Header) */
         header {
             position: sticky;
             top: 0;
@@ -104,62 +100,15 @@
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
         }
 
-        .logo-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
+        .logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .logo-svg-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #FAF7F2; }
+        .logo-svg-fallback svg { width: 100%; height: 100%; display: block; }
+        .brand-text h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.1; color: #fff; }
+        .brand-text p { font-size: 11px; color: var(--gold-light); margin-top: 2px; font-weight: 500; }
 
-        .logo-svg-fallback {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #FAF7F2;
-        }
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+        .admin-strip { background: var(--green); color: #fff; text-align: center; font-size: 11px; font-weight: 700; padding: 4px 8px; letter-spacing: 0.2px; }
 
-        .logo-svg-fallback svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        .brand-text h1 {
-            font-size: 18px;
-            font-weight: 800;
-            letter-spacing: -0.2px;
-            line-height: 1.1;
-            color: #fff;
-        }
-
-        .brand-text p {
-            font-size: 11px;
-            color: var(--gold-light);
-            margin-top: 2px;
-            font-weight: 500;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-        }
-
-        .admin-strip {
-            background: var(--green);
-            color: #fff;
-            text-align: center;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 8px;
-            letter-spacing: 0.2px;
-        }
-
-        /* Butonlar */
         button, .btn {
             font-family: inherit;
             cursor: pointer;
@@ -182,182 +131,44 @@
 
         .btn-gold { background: var(--gold); color: var(--espresso-dark); }
         .btn-gold:hover { background: var(--gold-light); }
-
         .btn-espresso { background: var(--espresso); color: #fff; }
         .btn-espresso:hover { background: var(--espresso-dark); }
-
         .btn-outline { background: var(--card); color: var(--espresso); border: 1px solid var(--border); }
         .btn-outline:hover { background: var(--gold-bg); border-color: var(--gold); }
-
         .btn-dark-outline { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
         .btn-dark-outline:hover { background: rgba(255, 255, 255, 0.2); }
-
         .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
         .btn-danger:hover { background: #FECACA; }
-
         .btn-danger-solid { background: var(--red); color: #fff; }
         .btn-danger-solid:hover { background: #991B1B; }
-
         .btn-undo { background: var(--amber-bg); color: var(--amber); border: 1px solid #FCD34D; }
         .btn-undo:hover { background: #FDE68A; }
-
         .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
         .btn-filter-active { background: var(--red); color: #fff; border-color: var(--red); }
 
-        /* Ana Kapsayıcı */
-        main {
-            flex: 1;
-            max-width: 1140px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 16px 16px 88px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
+        main { flex: 1; max-width: 1140px; width: 100%; margin: 0 auto; padding: 16px 16px 88px; display: flex; flex-direction: column; gap: 16px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-        }
+        .date-bar { background: linear-gradient(135deg, #FBF6EE, #F3E9D8); border: 1px solid var(--gold); border-radius: var(--radius); padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--shadow); }
+        .date-bar-title { display: flex; flex-direction: column; gap: 2px; }
+        .date-bar-title strong { font-size: 14px; color: var(--espresso-dark); }
+        .date-bar-title span { font-size: 12px; color: var(--muted); }
+        .date-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .date-controls input[type="date"] { padding: 8px 12px; border: 1px solid var(--gold-dark); border-radius: var(--radius-sm); background: #fff; color: var(--espresso-dark); font-size: 15px; font-weight: 700; font-family: inherit; outline: none; }
 
-        /* Güncel Takip Tarih Çubuğu */
-        .date-bar {
-            background: linear-gradient(135deg, #FBF6EE, #F3E9D8);
-            border: 1px solid var(--gold);
-            border-radius: var(--radius);
-            padding: 12px 16px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            box-shadow: var(--shadow);
-        }
-
-        .date-bar-title {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .date-bar-title strong {
-            font-size: 14px;
-            color: var(--espresso-dark);
-        }
-
-        .date-bar-title span {
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        .date-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .date-controls input[type="date"] {
-            padding: 8px 12px;
-            border: 1px solid var(--gold-dark);
-            border-radius: var(--radius-sm);
-            background: #fff;
-            color: var(--espresso-dark);
-            font-size: 15px;
-            font-weight: 700;
-            font-family: inherit;
-            outline: none;
-        }
-
-        /* KPI Grupları: Güncel vs Total */
-        .kpi-dual-wrap {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 14px;
-        }
-
-        @media (min-width: 900px) {
-            .kpi-dual-wrap {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .kpi-group {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 14px;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
+        .kpi-dual-wrap { display: grid; grid-template-columns: 1fr; gap: 14px; }
+        @media (min-width: 900px) { .kpi-dual-wrap { grid-template-columns: 1fr 1fr; } }
+        .kpi-group { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
         .kpi-group.guncel { border-top: 4px solid var(--gold-dark); }
         .kpi-group.total { border-top: 4px solid var(--espresso); }
-
-        .kpi-group-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--espresso-dark);
-        }
-
-        .kpi-group-head .tag {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 9px;
-            border-radius: 999px;
-            background: var(--gold-bg);
-            color: var(--espresso);
-            border: 1px solid var(--gold);
-        }
-
-        .kpi-grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-
-        .kpi-grid-4 {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-        }
-
-        @media (min-width: 520px) {
-            .kpi-grid-4 { grid-template-columns: repeat(4, 1fr); }
-        }
-
-        .kpi-mini {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 10px;
-        }
-
-        .kpi-label {
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-            color: var(--muted);
-            margin-bottom: 3px;
-        }
-
-        .kpi-value {
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--espresso-dark);
-            line-height: 1.2;
-        }
-
+        .kpi-group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 800; color: var(--espresso-dark); }
+        .kpi-group-head .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--gold-bg); color: var(--espresso); border: 1px solid var(--gold); }
+        .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .kpi-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        @media (min-width: 520px) { .kpi-grid-4 { grid-template-columns: repeat(4, 1fr); } }
+        .kpi-mini { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+        .kpi-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; color: var(--muted); margin-bottom: 3px; }
+        .kpi-value { font-size: 18px; font-weight: 800; color: var(--espresso-dark); line-height: 1.2; }
         .kpi-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
         .text-green { color: var(--green) !important; }
@@ -365,180 +176,38 @@
         .text-blue { color: var(--blue) !important; }
         .text-amber { color: var(--amber) !important; }
 
-        /* Araç Çubuğu */
-        .toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
+        .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+        .search-box { flex: 1; min-width: 190px; position: relative; }
+        .search-box input { width: 100%; padding: 10px 14px 10px 36px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); color: var(--text); font-size: 15px; outline: none; }
+        .search-box input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200, 170, 130, 0.25); }
+        .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; pointer-events: none; }
+        .toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .notice { background: var(--gold-bg); border: 1px solid var(--gold); color: var(--espresso); padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; }
 
-        .search-box {
-            flex: 1;
-            min-width: 190px;
-            position: relative;
-        }
-
-        .search-box input {
-            width: 100%;
-            padding: 10px 14px 10px 36px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            background: var(--card);
-            color: var(--text);
-            font-size: 15px;
-            outline: none;
-        }
-
-        .search-box input:focus {
-            border-color: var(--gold);
-            box-shadow: 0 0 0 3px rgba(200, 170, 130, 0.25);
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--muted);
-            font-size: 14px;
-            pointer-events: none;
-        }
-
-        .toolbar-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .notice {
-            background: var(--gold-bg);
-            border: 1px solid var(--gold);
-            color: var(--espresso);
-            padding: 10px 14px;
-            border-radius: var(--radius-sm);
-            font-size: 13px;
-        }
-
-        /* Tablolar */
         .table-wrap { overflow-x: auto; }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 13px;
-        }
-
-        thead th {
-            background: var(--espresso);
-            color: var(--gold-light);
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.35px;
-            padding: 11px 12px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        thead.sub-head th {
-            background: #F4EFE7;
-            color: var(--espresso);
-            border-bottom: 1px solid var(--border);
-        }
-
-        tbody td {
-            padding: 12px;
-            border-bottom: 1px solid var(--border);
-            vertical-align: middle;
-        }
-
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+        thead th { background: var(--espresso); color: var(--gold-light); font-size: 11px; text-transform: uppercase; letter-spacing: 0.35px; padding: 11px 12px; font-weight: 700; white-space: nowrap; }
+        thead.sub-head th { background: #F4EFE7; color: var(--espresso); border-bottom: 1px solid var(--border); }
+        tbody td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
         tbody tr:last-child td { border-bottom: none; }
         tbody tr.clickable:hover { background: var(--gold-bg); cursor: pointer; }
-
         .text-right { text-align: right; }
         .text-center { text-align: center; }
 
-        /* Responsive Liste */
         .desktop-only { display: none; }
         .mobile-only { display: flex; flex-direction: column; gap: 10px; }
+        @media (min-width: 820px) { .desktop-only { display: block; } .mobile-only { display: none; } }
 
-        @media (min-width: 820px) {
-            .desktop-only { display: block; }
-            .mobile-only { display: none; }
-        }
-
-        .shop-card {
-            padding: 14px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
+        .shop-card { padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; }
         .shop-card:active { background: var(--gold-bg); }
+        .shop-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .shop-name-row { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: var(--espresso-dark); flex-wrap: wrap; }
+        .shop-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+        .split-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 11px; }
+        .split-box strong.title { display: block; font-size: 10px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+        .split-row { display: flex; justify-content: space-between; margin-top: 2px; }
 
-        .shop-card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .shop-name-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 16px;
-            font-weight: 800;
-            color: var(--espresso-dark);
-            flex-wrap: wrap;
-        }
-
-        .shop-split-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            border-top: 1px solid var(--border);
-            padding-top: 10px;
-        }
-
-        .split-box {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 8px 10px;
-            font-size: 11px;
-        }
-
-        .split-box strong.title {
-            display: block;
-            font-size: 10px;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: 4px;
-        }
-
-        .split-row {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 2px;
-        }
-
-        /* Rozetler */
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 800;
-            border: 1px solid transparent;
-            white-space: nowrap;
-        }
-
+        .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; border: 1px solid transparent; white-space: nowrap; }
         .badge-paid { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
         .badge-debt { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
         .badge-verilen { background: var(--amber-bg); color: var(--amber); border-color: #FDE68A; }
@@ -547,391 +216,73 @@
         .badge-prod { background: #F4EFE7; color: var(--espresso); border-color: var(--gold); }
         .badge-price { background: rgba(200, 170, 130, 0.25); color: var(--gold-light); border-color: var(--gold); }
 
-        /* Market Detay */
-        .detail-header {
-            background: linear-gradient(135deg, var(--espresso-dark), var(--espresso));
-            color: #fff;
-            border-radius: var(--radius);
-            padding: 16px;
-            border: 1px solid var(--gold);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            box-shadow: var(--shadow);
-        }
-
-        .detail-left {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 12px;
-        }
-
+        .detail-header { background: linear-gradient(135deg, var(--espresso-dark), var(--espresso)); color: #fff; border-radius: var(--radius); padding: 16px; border: 1px solid var(--gold); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--shadow); }
+        .detail-left { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
         .detail-title h2 { font-size: 20px; font-weight: 800; }
+        .detail-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--gold-light); }
+        .detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-        .detail-meta {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            margin-top: 4px;
-            font-size: 12px;
-            color: var(--gold-light);
-        }
-
-        .detail-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-        }
-
-        /* Bölüm Kartları */
-        .section-card-head {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
-            background: #F4EFE7;
-            border-radius: var(--radius) var(--radius) 0 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .section-card-head h3 {
-            font-size: 14px;
-            font-weight: 800;
-            color: var(--espresso-dark);
-        }
-
+        .section-card-head { padding: 12px 16px; border-bottom: 1px solid var(--border); background: #F4EFE7; border-radius: var(--radius) var(--radius) 0 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .section-card-head h3 { font-size: 14px; font-weight: 800; color: var(--espresso-dark); }
         .section-card-body { padding: 16px; }
 
-        /* Formlar */
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-        }
+        .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        @media (min-width: 640px) { .form-grid-4 { grid-template-columns: repeat(4, 1fr); } .form-grid-note { grid-template-columns: 2fr 1fr; align-items: end; } }
+        .field label { display: block; font-size: 12px; font-weight: 700; color: var(--espresso); margin-bottom: 5px; }
+        .field input, .field select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font-size: 15px; font-family: inherit; outline: none; }
+        .field input:focus, .field select:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 3px rgba(200, 170, 130, 0.25); }
+        .auto-note-box { margin-top: 12px; background: var(--gold-bg); border: 1px dashed var(--gold); border-radius: var(--radius-sm); padding: 9px 12px; font-size: 12px; color: var(--espresso); }
 
-        @media (min-width: 640px) {
-            .form-grid-4 { grid-template-columns: repeat(4, 1fr); }
-            .form-grid-note { grid-template-columns: 2fr 1fr; align-items: end; }
-        }
+        .prod-chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+        .prod-chip { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--bg); font-size: 12px; }
+        .prod-chip strong.p-title { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--espresso-dark); margin-bottom: 6px; }
+        .prod-chip-row { display: flex; justify-content: space-between; margin-top: 2px; }
 
-        .field label {
-            display: block;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--espresso);
-            margin-bottom: 5px;
-        }
-
-        .field input, .field select {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            background: var(--bg);
-            color: var(--text);
-            font-size: 15px;
-            font-family: inherit;
-            outline: none;
-        }
-
-        .field input:focus, .field select:focus {
-            border-color: var(--gold);
-            background: #fff;
-            box-shadow: 0 0 0 3px rgba(200, 170, 130, 0.25);
-        }
-
-        .auto-note-box {
-            margin-top: 12px;
-            background: var(--gold-bg);
-            border: 1px dashed var(--gold);
-            border-radius: var(--radius-sm);
-            padding: 9px 12px;
-            font-size: 12px;
-            color: var(--espresso);
-        }
-
-        /* Ürün Kırılımı Kartları */
-        .prod-chip-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-            gap: 10px;
-        }
-
-        .prod-chip {
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 10px 12px;
-            background: var(--bg);
-            font-size: 12px;
-        }
-
-        .prod-chip strong.p-title {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 13px;
-            color: var(--espresso-dark);
-            margin-bottom: 6px;
-        }
-
-        .prod-chip-row {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 2px;
-        }
-
-        /* Hareket Listesi */
         .mov-list { display: flex; flex-direction: column; gap: 10px; }
-
-        .mov-item {
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 12px 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        @media (min-width: 640px) {
-            .mov-item {
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-            }
-        }
-
+        .mov-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+        @media (min-width: 640px) { .mov-item { flex-direction: row; align-items: center; justify-content: space-between; } }
         .mov-item.verilen { background: #FFFBEB; border-color: #FDE68A; }
         .mov-item.iade { background: #F0F9FF; border-color: #BAE6FD; }
         .mov-item.tahsilat { background: #F0FDF4; border-color: #BBF7D0; }
-
-        .mov-top {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-        }
-
+        .mov-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
         .mov-note { font-size: 14px; font-weight: 700; color: var(--espresso-dark); margin-top: 3px; }
         .mov-custom { font-size: 12px; color: var(--muted); font-style: italic; }
         .mov-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .mov-effect { font-size: 13px; font-weight: 800; }
 
-        /* Modallar */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(42, 27, 14, 0.65);
-            backdrop-filter: blur(3px);
-            z-index: 60;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            overflow-y: auto;
-        }
-
-        .modal {
-            background: var(--card);
-            border-radius: 18px;
-            width: 100%;
-            max-width: 440px;
-            max-height: 92vh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: var(--shadow-lg);
-            border: 1px solid var(--gold);
-        }
-
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(42, 27, 14, 0.65); backdrop-filter: blur(3px); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+        .modal { background: var(--card); border-radius: 18px; width: 100%; max-width: 440px; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--gold); }
         .modal-lg { max-width: 560px; }
-
-        .modal-head {
-            background: linear-gradient(135deg, var(--espresso-dark), var(--espresso));
-            color: #fff;
-            padding: 16px 20px;
-            position: relative;
-            border-bottom: 2px solid var(--gold);
-            flex-shrink: 0;
-        }
-
+        .modal-head { background: linear-gradient(135deg, var(--espresso-dark), var(--espresso)); color: #fff; padding: 16px 20px; position: relative; border-bottom: 2px solid var(--gold); flex-shrink: 0; }
         .modal-head.center { text-align: center; }
         .modal-head h3 { font-size: 17px; font-weight: 800; }
         .modal-head p { font-size: 11px; color: var(--gold-light); margin-top: 2px; }
-
-        .modal-logo {
-            width: 76px;
-            height: 76px;
-            border-radius: 50%;
-            border: 2px solid var(--gold);
-            background: #fff;
-            margin: 0 auto 10px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
+        .modal-logo { width: 76px; height: 76px; border-radius: 50%; border: 2px solid var(--gold); background: #fff; margin: 0 auto 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
         .modal-logo img { width: 100%; height: 100%; object-fit: cover; }
-
-        .modal-close {
-            position: absolute;
-            top: 10px;
-            right: 12px;
-            background: transparent;
-            color: var(--gold-light);
-            font-size: 22px;
-            padding: 2px 8px;
-        }
+        .modal-close { position: absolute; top: 10px; right: 12px; background: transparent; color: var(--gold-light); font-size: 22px; padding: 2px 8px; }
         .modal-close:hover { color: #fff; }
-
-        .modal-body {
-            padding: 18px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            overflow-y: auto;
-        }
-
+        .modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
         .modal-actions { display: flex; gap: 10px; margin-top: 4px; }
         .modal-actions button { flex: 1; padding: 11px; }
+        .form-error { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; }
 
-        .form-error {
-            background: var(--red-bg);
-            color: var(--red);
-            border: 1px solid var(--red-border);
-            padding: 8px 10px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 700;
-        }
+        .prod-mgr-list { display: flex; flex-direction: column; gap: 8px; }
+        .prod-mgr-row, .custom-price-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+        .price-override-list { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; padding-right: 4px; }
+        .price-override-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); }
+        .price-override-row span { font-size: 13px; font-weight: 700; color: var(--espresso-dark); }
+        .price-override-row input { width: 110px; padding: 7px 9px; font-size: 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; text-align: right; }
+        .custom-price-form { display: grid; grid-template-columns: 1fr; gap: 8px; background: var(--gold-bg); border: 1px solid var(--gold); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+        @media (min-width: 640px) { .custom-price-form { grid-template-columns: 1.5fr 1fr auto; align-items: end; } }
 
-        /* Ürün & Özel Fiyat Yönetimi Listeleri */
-        .prod-mgr-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .prod-mgr-row, .custom-price-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--bg);
-        }
-
-        .price-override-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            max-height: 220px;
-            overflow-y: auto;
-            padding-right: 4px;
-        }
-
-        .price-override-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: var(--bg);
-            padding: 8px 10px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-        }
-
-        .price-override-row span {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--espresso-dark);
-        }
-
-        .price-override-row input {
-            width: 110px;
-            padding: 7px 9px;
-            font-size: 14px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            background: #fff;
-            text-align: right;
-        }
-
-        .custom-price-form {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 8px;
-            background: var(--gold-bg);
-            border: 1px solid var(--gold);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 12px;
-        }
-
-        @media (min-width: 640px) {
-            .custom-price-form {
-                grid-template-columns: 1.5fr 1fr auto;
-                align-items: end;
-            }
-        }
-
-        /* Toast Bildirimi */
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 80;
-            background: var(--espresso-dark);
-            color: #fff;
-            border: 1px solid var(--gold);
-            border-radius: 12px;
-            padding: 11px 16px;
-            font-size: 13px;
-            font-weight: 600;
-            box-shadow: var(--shadow-lg);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            max-width: 92vw;
-        }
-
-        .toast-undo {
-            background: transparent;
-            color: var(--gold);
-            text-decoration: underline;
-            font-weight: 800;
-            padding: 2px 4px;
-            font-size: 13px;
-        }
-
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 80; background: var(--espresso-dark); color: #fff; border: 1px solid var(--gold); border-radius: 12px; padding: 11px 16px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; max-width: 92vw; }
+        .toast-undo { background: transparent; color: var(--gold); text-decoration: underline; font-weight: 800; padding: 2px 4px; font-size: 13px; }
         .hidden { display: none !important; }
         .empty-state { text-align: center; padding: 26px 16px; color: var(--muted); font-size: 13px; }
-
-        footer {
-            background: var(--card);
-            border-top: 1px solid var(--border);
-            text-align: center;
-            padding: 14px 16px;
-            font-size: 12px;
-            color: var(--muted);
-        }
+        footer { background: var(--card); border-top: 1px solid var(--border); text-align: center; padding: 14px 16px; font-size: 12px; color: var(--muted); }
     </style>
 </head>
 <body>
-
-    <!-- ÜST BAŞLIK -->
     <header>
         <div class="header-inner">
             <div class="brand" id="brandHome" title="Ana Ekrana Dön">
@@ -941,44 +292,8 @@
                         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="100" cy="100" r="97" fill="#FAF7F2" stroke="#C8AA82" stroke-width="3.5"/>
                             <circle cx="100" cy="100" r="89" fill="none" stroke="#C8AA82" stroke-width="1.5" stroke-dasharray="5 3"/>
-                            <g fill="#D7BFA0" stroke="#C8AA82" stroke-width="0.6">
-                                <path d="M36 122 C28 100 32 72 52 48" fill="none" stroke="#C8AA82" stroke-width="1.6"/>
-                                <ellipse cx="32" cy="106" rx="3.5" ry="7" transform="rotate(-25 32 106)"/>
-                                <ellipse cx="33" cy="92" rx="3.5" ry="7" transform="rotate(-18 33 92)"/>
-                                <ellipse cx="37" cy="78" rx="3.5" ry="7" transform="rotate(-10 37 78)"/>
-                                <ellipse cx="43" cy="64" rx="3.5" ry="7" transform="rotate(8 43 64)"/>
-                                <ellipse cx="52" cy="52" rx="3.2" ry="6.5" transform="rotate(24 52 52)"/>
-                                <path d="M164 122 C172 100 168 72 148 48" fill="none" stroke="#C8AA82" stroke-width="1.6"/>
-                                <ellipse cx="168" cy="106" rx="3.5" ry="7" transform="rotate(25 168 106)"/>
-                                <ellipse cx="167" cy="92" rx="3.5" ry="7" transform="rotate(18 167 92)"/>
-                                <ellipse cx="163" cy="78" rx="3.5" ry="7" transform="rotate(10 163 78)"/>
-                                <ellipse cx="157" cy="64" rx="3.5" ry="7" transform="rotate(-8 157 64)"/>
-                                <ellipse cx="148" cy="52" rx="3.2" ry="6.5" transform="rotate(-24 148 52)"/>
-                            </g>
-                            <g fill="#3E2A19">
-                                <rect x="42" y="95" width="116" height="4" rx="1"/>
-                                <rect x="48" y="80" width="28" height="15"/>
-                                <rect x="51" y="83" width="2" height="12" fill="#FAF7F2"/>
-                                <rect x="56" y="83" width="2" height="12" fill="#FAF7F2"/>
-                                <rect x="61" y="83" width="2" height="12" fill="#FAF7F2"/>
-                                <rect x="66" y="83" width="2" height="12" fill="#FAF7F2"/>
-                                <rect x="71" y="83" width="2" height="12" fill="#FAF7F2"/>
-                                <path d="M95 95 L97 52 L103 52 L105 95 Z"/>
-                                <ellipse cx="100" cy="49" rx="11" ry="6"/>
-                                <rect x="98.5" y="34" width="3" height="10"/>
-                                <circle cx="100" cy="34" r="2.2"/>
-                                <path d="M118 95 L118 82 Q130 68 142 82 L142 95 Z"/>
-                                <rect x="114" y="64" width="2.5" height="31"/>
-                                <rect x="144" y="64" width="2.5" height="31"/>
-                                <polygon points="115.25,58 113.5,64 117,64"/>
-                                <polygon points="145.25,58 143.5,64 147,64"/>
-                            </g>
-                            <path d="M18 106 L34 102 L34 128 L18 124 L24 115 Z" fill="#D7BFA0" stroke="#C8AA82" stroke-width="1.2"/>
-                            <path d="M182 106 L166 102 L166 128 L182 124 L176 115 Z" fill="#D7BFA0" stroke="#C8AA82" stroke-width="1.2"/>
                             <rect x="28" y="101" width="144" height="27" rx="5" fill="#E8D9C3" stroke="#C8AA82" stroke-width="1.8"/>
                             <text x="100" y="119.5" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" font-weight="bold" fill="#3E2A19" letter-spacing="0.6">FIRIN ANKARA</text>
-                            <text x="100" y="143" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="bold" fill="#3E2A19">— since 1996 —</text>
-                            <text x="100" y="161" text-anchor="middle" font-family="sans-serif" font-size="8.6" font-weight="700" fill="#5A3E27" letter-spacing="1.2">EKMEĞİN BAŞKENTİ</text>
                         </svg>
                     </div>
                 </div>
@@ -1000,9 +315,7 @@
         </div>
     </header>
 
-    <!-- ANA İÇERİK -->
     <main>
-        <!-- GÜNCEL TAKİP TARİH ÇUBUĞU -->
         <section class="date-bar">
             <div class="date-bar-title">
                 <strong>📅 Güncel Takip Tarihi: <span id="activeDateText">22.12.2026</span></strong>
@@ -1016,9 +329,7 @@
             </div>
         </section>
 
-        <!-- ==================== 1. ANA EKRAN: MÜŞTERİLER ==================== -->
         <section id="viewShops" style="display:flex; flex-direction:column; gap:14px;">
-            <!-- Güncel vs Total KPI Kartları -->
             <div class="kpi-dual-wrap">
                 <div class="kpi-group guncel">
                     <div class="kpi-group-head">
@@ -1026,21 +337,9 @@
                         <span class="tag" id="kpiDateTag">22.12.2026</span>
                     </div>
                     <div class="kpi-grid-3">
-                        <div class="kpi-mini">
-                            <div class="kpi-label">Verilen</div>
-                            <div id="kpiDayGiven" class="kpi-value">0</div>
-                            <div class="kpi-sub">Adet</div>
-                        </div>
-                        <div class="kpi-mini">
-                            <div class="kpi-label">İade</div>
-                            <div id="kpiDayReturn" class="kpi-value text-blue">0</div>
-                            <div class="kpi-sub">Adet</div>
-                        </div>
-                        <div class="kpi-mini">
-                            <div class="kpi-label">Tahsilat</div>
-                            <div id="kpiDayPaid" class="kpi-value text-green">0 ₺</div>
-                            <div class="kpi-sub">Bugün</div>
-                        </div>
+                        <div class="kpi-mini"><div class="kpi-label">Verilen</div><div id="kpiDayGiven" class="kpi-value">0</div><div class="kpi-sub">Adet</div></div>
+                        <div class="kpi-mini"><div class="kpi-label">İade</div><div id="kpiDayReturn" class="kpi-value text-blue">0</div><div class="kpi-sub">Adet</div></div>
+                        <div class="kpi-mini"><div class="kpi-label">Tahsilat</div><div id="kpiDayPaid" class="kpi-value text-green">0 ₺</div><div class="kpi-sub">Bugün</div></div>
                     </div>
                 </div>
 
@@ -1050,31 +349,14 @@
                         <span class="tag">Tüm Zamanlar</span>
                     </div>
                     <div class="kpi-grid-4">
-                        <div class="kpi-mini">
-                            <div class="kpi-label">Verilen</div>
-                            <div id="kpiAllGiven" class="kpi-value">0</div>
-                            <div class="kpi-sub">Adet</div>
-                        </div>
-                        <div class="kpi-mini">
-                            <div class="kpi-label">İade</div>
-                            <div id="kpiAllReturn" class="kpi-value text-blue">0</div>
-                            <div class="kpi-sub">Adet</div>
-                        </div>
-                        <div class="kpi-mini">
-                            <div class="kpi-label">Tahsilat</div>
-                            <div id="kpiAllPaid" class="kpi-value text-green">0 ₺</div>
-                            <div class="kpi-sub">Toplam</div>
-                        </div>
-                        <div class="kpi-mini">
-                            <div class="kpi-label">Total Borç</div>
-                            <div id="kpiAllBalance" class="kpi-value text-red">0 ₺</div>
-                            <div class="kpi-sub">Kalan</div>
-                        </div>
+                        <div class="kpi-mini"><div class="kpi-label">Verilen</div><div id="kpiAllGiven" class="kpi-value">0</div><div class="kpi-sub">Adet</div></div>
+                        <div class="kpi-mini"><div class="kpi-label">İade</div><div id="kpiAllReturn" class="kpi-value text-blue">0</div><div class="kpi-sub">Adet</div></div>
+                        <div class="kpi-mini"><div class="kpi-label">Tahsilat</div><div id="kpiAllPaid" class="kpi-value text-green">0 ₺</div><div class="kpi-sub">Toplam</div></div>
+                        <div class="kpi-mini"><div class="kpi-label">Total Borç</div><div id="kpiAllBalance" class="kpi-value text-red">0 ₺</div><div class="kpi-sub">Kalan</div></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Araç Çubuğu -->
             <div class="toolbar">
                 <div class="search-box">
                     <span class="search-icon">🔍</span>
@@ -1091,7 +373,6 @@
                 <strong>Görüntüleme Modu:</strong> Birim ürün fiyatları gizlidir. Bir müşteriye tıklayarak ürün kırılımını, seçili gün ve genel toplam bakiyeyi görebilirsiniz. Değişiklik için <strong>Yönetici Girişi</strong> yapın.
             </div>
 
-            <!-- Masaüstü Tablo -->
             <div class="card desktop-only" style="overflow: hidden;">
                 <div class="table-wrap">
                     <table>
@@ -1113,11 +394,9 @@
                 </div>
             </div>
 
-            <!-- Mobil Kartlar -->
             <div id="shopsCardList" class="mobile-only"></div>
         </section>
 
-        <!-- ==================== 2. MÜŞTERİ DETAY GÖRÜNÜMÜ ==================== -->
         <section id="viewDetail" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
             <div class="detail-header">
                 <div class="detail-left">
@@ -1139,7 +418,6 @@
                 </div>
             </div>
 
-            <!-- Müşteri İçi: Özel Fiyatlar Paneli (Sadece Yönetici) -->
             <div id="customPricesPanel" class="card hidden">
                 <div class="section-card-head">
                     <h3>💰 Müşteriye Özel Gizli Fiyatlar</h3>
@@ -1147,116 +425,53 @@
                 </div>
                 <div class="section-card-body">
                     <form id="customPriceForm" class="custom-price-form">
-                        <div class="field">
-                            <label for="cpProductSelect">Ürün / Kategori</label>
-                            <select id="cpProductSelect" required></select>
-                        </div>
-                        <div class="field">
-                            <label for="cpPriceInput">Bu Müşteriye Özel Fiyat (₺)</label>
-                            <input type="number" id="cpPriceInput" min="0.01" step="0.01" required placeholder="Örn: 12.50">
-                        </div>
-                        <div style="display:flex; gap:6px;">
-                            <button type="submit" id="cpSaveBtn" class="btn-espresso" style="padding: 10px 14px;">Özel Fiyat Ekle</button>
-                            <button type="button" id="cpCancelBtn" class="btn-outline btn-sm hidden">İptal</button>
-                        </div>
+                        <div class="field"><label for="cpProductSelect">Ürün / Kategori</label><select id="cpProductSelect" required></select></div>
+                        <div class="field"><label for="cpPriceInput">Bu Müşteriye Özel Fiyat (₺)</label><input type="number" id="cpPriceInput" min="0.01" step="0.01" required placeholder="Örn: 12.50"></div>
+                        <div style="display:flex; gap:6px;"><button type="submit" id="cpSaveBtn" class="btn-espresso" style="padding: 10px 14px;">Özel Fiyat Ekle</button><button type="button" id="cpCancelBtn" class="btn-outline btn-sm hidden">İptal</button></div>
                     </form>
                     <div id="customPricesList" class="prod-mgr-list"></div>
                 </div>
             </div>
 
-            <!-- Seçili Gün vs Total -->
             <div class="kpi-dual-wrap">
                 <div class="kpi-group guncel">
-                    <div class="kpi-group-head">
-                        <span>Seçili Gün Özeti</span>
-                        <span class="tag" id="dDateTag">22.12.2026</span>
-                    </div>
+                    <div class="kpi-group-head"><span>Seçili Gün Özeti</span><span class="tag" id="dDateTag">22.12.2026</span></div>
                     <div class="kpi-grid-3">
-                        <div class="kpi-mini">
-                            <div class="kpi-label">Verilen</div>
-                            <div id="dDayGiven" class="kpi-value">0</div>
-                        </div>
-                        <div class="kpi-mini">
-                            <div class="kpi-label">İade</div>
-                            <div id="dDayReturn" class="kpi-value text-blue">0</div>
-                        </div>
-                        <div class="kpi-mini">
-                            <div class="kpi-label">Tahsilat</div>
-                            <div id="dDayPaid" class="kpi-value text-green">0 ₺</div>
-                        </div>
+                        <div class="kpi-mini"><div class="kpi-label">Verilen</div><div id="dDayGiven" class="kpi-value">0</div></div>
+                        <div class="kpi-mini"><div class="kpi-label">İade</div><div id="dDayReturn" class="kpi-value text-blue">0</div></div>
+                        <div class="kpi-mini"><div class="kpi-label">Tahsilat</div><div id="dDayPaid" class="kpi-value text-green">0 ₺</div></div>
                     </div>
                 </div>
-
                 <div class="kpi-group total">
-                    <div class="kpi-group-head">
-                        <span>Total (Genel Toplam)</span>
-                        <span class="tag">Tüm Zamanlar</span>
-                    </div>
+                    <div class="kpi-group-head"><span>Total (Genel Toplam)</span><span class="tag">Tüm Zamanlar</span></div>
                     <div class="kpi-grid-4">
-                        <div class="kpi-mini">
-                            <div class="kpi-label">Verilen</div>
-                            <div id="dAllGiven" class="kpi-value">0</div>
-                        </div>
-                        <div class="kpi-mini">
-                            <div class="kpi-label">İade</div>
-                            <div id="dAllReturn" class="kpi-value text-blue">0</div>
-                        </div>
-                        <div class="kpi-mini">
-                            <div class="kpi-label">Tahsilat</div>
-                            <div id="dAllPaid" class="kpi-value text-green">0 ₺</div>
-                        </div>
-                        <div class="kpi-mini">
-                            <div class="kpi-label">Total Borç</div>
-                            <div id="dAllBalance" class="kpi-value text-red">0 ₺</div>
-                        </div>
+                        <div class="kpi-mini"><div class="kpi-label">Verilen</div><div id="dAllGiven" class="kpi-value">0</div></div>
+                        <div class="kpi-mini"><div class="kpi-label">İade</div><div id="dAllReturn" class="kpi-value text-blue">0</div></div>
+                        <div class="kpi-mini"><div class="kpi-label">Tahsilat</div><div id="dAllPaid" class="kpi-value text-green">0 ₺</div></div>
+                        <div class="kpi-mini"><div class="kpi-label">Total Borç</div><div id="dAllBalance" class="kpi-value text-red">0 ₺</div></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Hızlı İşlem Ekleme Formu (Sadece Yönetici) -->
             <div id="movFormCard" class="card hidden">
-                <div class="section-card-head">
-                    <h3>Bu Müşteriye Hızlı İşlem Ekle</h3>
-                </div>
+                <div class="section-card-head"><h3>Bu Müşteriye Hızlı İşlem Ekle</h3></div>
                 <div class="section-card-body">
                     <form id="movForm">
                         <div class="form-grid form-grid-4">
-                            <div class="field">
-                                <label for="movDate">Tarih</label>
-                                <input type="date" id="movDate" required>
-                            </div>
-                            <div class="field">
-                                <label for="movType">İşlem Türü</label>
-                                <select id="movType" required>
-                                    <option value="verilen">Ürün Verildi (+)</option>
-                                    <option value="iade">İade Alındı (-)</option>
-                                    <option value="tahsilat">Tahsilat / Ödeme (-)</option>
-                                </select>
-                            </div>
-                            <div class="field" id="movProductWrap">
-                                <label for="movProduct">Ürün / Kategori</label>
-                                <select id="movProduct"></select>
-                            </div>
-                            <div class="field">
-                                <label id="movAmountLabel" for="movAmount">Adet</label>
-                                <input type="number" id="movAmount" min="0.01" step="0.01" required placeholder="Örn: 50">
-                            </div>
+                            <div class="field"><label for="movDate">Tarih</label><input type="date" id="movDate" required></div>
+                            <div class="field"><label for="movType">İşlem Türü</label><select id="movType" required><option value="verilen">Ürün Verildi (+)</option><option value="iade">İade Alındı (-)</option><option value="tahsilat">Tahsilat / Ödeme (-)</option></select></div>
+                            <div class="field" id="movProductWrap"><label for="movProduct">Ürün / Kategori</label><select id="movProduct"></select></div>
+                            <div class="field"><label id="movAmountLabel" for="movAmount">Adet</label><input type="number" id="movAmount" min="0.01" step="0.01" required placeholder="Örn: 50"></div>
                         </div>
                         <div class="form-grid form-grid-note" style="margin-top: 12px;">
-                            <div class="field">
-                                <label for="movCustomNote">İsteğe Bağlı Açıklama</label>
-                                <input type="text" id="movCustomNote" placeholder="Örn: Nakit ödeme alındı">
-                            </div>
+                            <div class="field"><label for="movCustomNote">İsteğe Bağlı Açıklama</label><input type="text" id="movCustomNote" placeholder="Örn: Nakit ödeme alındı"></div>
                             <button type="submit" class="btn-espresso" style="padding: 11px 16px;">Kaydet</button>
                         </div>
-                        <div class="auto-note-box">
-                            <strong>Otomatik Not:</strong> <span id="autoNotePreview">-</span>
-                        </div>
+                        <div class="auto-note-box"><strong>Otomatik Not:</strong> <span id="autoNotePreview">-</span></div>
                     </form>
                 </div>
             </div>
 
-            <!-- Ürün Kırılımı -->
             <div class="card">
                 <div class="section-card-head">
                     <h3>Ürün / Kategori Kırılımı</h3>
@@ -1265,199 +480,99 @@
                         <button type="button" id="breakAllBtn" class="btn-outline btn-sm">Tüm Zamanlar</button>
                     </div>
                 </div>
-                <div class="section-card-body">
-                    <div id="prodBreakdownGrid" class="prod-chip-grid"></div>
-                </div>
+                <div class="section-card-body"><div id="prodBreakdownGrid" class="prod-chip-grid"></div></div>
             </div>
 
-            <!-- Gün Gün Özet Tablosu -->
             <div class="card" style="overflow: hidden;">
-                <div class="section-card-head">
-                    <h3>Gün Gün Özet</h3>
-                    <span id="dailyCount" style="font-size: 12px; font-weight: 700; color: var(--muted);">0 Gün</span>
-                </div>
+                <div class="section-card-head"><h3>Gün Gün Özet</h3><span id="dailyCount" style="font-size: 12px; font-weight: 700; color: var(--muted);">0 Gün</span></div>
                 <div class="table-wrap">
                     <table>
-                        <thead class="sub-head">
-                            <tr>
-                                <th>Tarih</th>
-                                <th class="text-right">Verilen Adet</th>
-                                <th class="text-right">İade Adet</th>
-                                <th class="text-right">Tahsilat (₺)</th>
-                            </tr>
-                        </thead>
+                        <thead class="sub-head"><tr><th>Tarih</th><th class="text-right">Verilen Adet</th><th class="text-right">İade Adet</th><th class="text-right">Tahsilat (₺)</th></tr></thead>
                         <tbody id="dailySummaryBody"></tbody>
                     </table>
                 </div>
             </div>
 
-            <!-- Detaylı Hareket Geçmişi -->
             <div class="card">
-                <div class="section-card-head">
-                    <h3>Detaylı Hareket Geçmişi</h3>
-                    <span id="movCount" style="font-size: 12px; font-weight: 700; color: var(--muted);">0 Kayıt</span>
-                </div>
-                <div class="section-card-body">
-                    <div id="movList" class="mov-list"></div>
-                </div>
+                <div class="section-card-head"><h3>Detaylı Hareket Geçmişi</h3><span id="movCount" style="font-size: 12px; font-weight: 700; color: var(--muted);">0 Kayıt</span></div>
+                <div class="section-card-body"><div id="movList" class="mov-list"></div></div>
             </div>
         </section>
     </main>
 
-    <footer>
-        Fırın Ankara © 2026 — Tüm veriler cihazınızda güvenle saklanır.
-    </footer>
+    <footer>Fırın Ankara © 2026 — Tüm veriler cihazınızda güvenle saklanır.</footer>
 
-    <!-- MODAL: YÖNETİCİ GİRİŞİ -->
     <div id="loginModal" class="modal-backdrop hidden">
         <div class="modal">
             <div class="modal-head center">
                 <button type="button" class="modal-close" data-close="loginModal">×</button>
-                <div class="modal-logo">
-                    <img src="logo.jpeg" alt="Fırın Ankara" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <div class="logo-svg-fallback" style="display:none;">
-                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="100" cy="100" r="97" fill="#FAF7F2" stroke="#C8AA82" stroke-width="3.5"/>
-                            <path d="M42 96 L48 96 L48 76 L72 76 L72 96 L78 96 L78 86 L92 86 L94 56 L96 42 L100 32 L104 42 L106 56 L108 86 L118 86 L118 78 L124 72 L132 72 L138 78 L138 86 L146 86 L146 96 L158 96 L158 100 L42 100 Z" fill="#3E2A19"/>
-                            <rect x="28" y="101" width="144" height="27" rx="5" fill="#E8D9C3" stroke="#C8AA82" stroke-width="1.8"/>
-                            <text x="100" y="119.5" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" font-weight="bold" fill="#3E2A19">FIRIN ANKARA</text>
-                            <text x="100" y="143" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="bold" fill="#3E2A19">— since 1996 —</text>
-                            <text x="100" y="161" text-anchor="middle" font-family="sans-serif" font-size="8.6" font-weight="700" fill="#5A3E27">EKMEĞİN BAŞKENTİ</text>
-                        </svg>
-                    </div>
-                </div>
                 <h3>Yönetici Girişi</h3>
                 <p>Ekmeğin Başkenti · since 1996</p>
             </div>
             <form id="loginForm" class="modal-body">
-                <div class="field">
-                    <label for="loginUser">Kullanıcı Adı</label>
-                    <input type="text" id="loginUser" required placeholder="fırınankara" autocomplete="username">
-                </div>
-                <div class="field">
-                    <label for="loginPass">Şifre</label>
-                    <input type="password" id="loginPass" required placeholder="••••••••" autocomplete="current-password">
-                </div>
+                <div class="field"><label for="loginUser">Kullanıcı Adı</label><input type="text" id="loginUser" required placeholder="fırınankara" autocomplete="username"></div>
+                <div class="field"><label for="loginPass">Şifre</label><input type="password" id="loginPass" required placeholder="••••••••" autocomplete="current-password"></div>
                 <div id="loginError" class="form-error hidden">Kullanıcı adı veya şifre hatalı!</div>
                 <button type="submit" class="btn-gold" style="padding: 12px;">Giriş Yap</button>
             </form>
         </div>
     </div>
 
-    <!-- MODAL: ÜRÜNLER / KATEGORİLER -->
     <div id="productsModal" class="modal-backdrop hidden">
         <div class="modal modal-lg">
-            <div class="modal-head">
-                <button type="button" class="modal-close" data-close="productsModal">×</button>
-                <h3>Ürünler / Kategoriler</h3>
-                <p>Ekmek, poğaça, açma, simit, pizza veya özel ürün ekleyin/düzenleyin</p>
-            </div>
+            <div class="modal-head"><button type="button" class="modal-close" data-close="productsModal">×</button><h3>Ürünler / Kategoriler</h3></div>
             <div class="modal-body">
                 <form id="productForm" style="display:flex; flex-direction:column; gap:10px; background:var(--gold-bg); border:1px solid var(--gold); border-radius:12px; padding:12px;">
                     <input type="hidden" id="editProdId">
                     <div style="font-size:12px; font-weight:800; color:var(--espresso-dark);" id="prodFormTitle">Yeni Ürün Ekle</div>
                     <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px;">
-                        <div class="field">
-                            <label for="prodNameInput">Ürün Adı</label>
-                            <input type="text" id="prodNameInput" required placeholder="Örn: Börek">
-                        </div>
-                        <div class="field">
-                            <label for="prodPriceInput">Varsayılan (₺)</label>
-                            <input type="number" id="prodPriceInput" min="0.1" step="0.01" required placeholder="20">
-                        </div>
+                        <div class="field"><label for="prodNameInput">Ürün Adı</label><input type="text" id="prodNameInput" required placeholder="Örn: Börek"></div>
+                        <div class="field"><label for="prodPriceInput">Varsayılan (₺)</label><input type="number" id="prodPriceInput" min="0.1" step="0.01" required placeholder="20"></div>
                     </div>
-                    <div style="display:flex; gap:8px;">
-                        <button type="submit" class="btn-espresso btn-sm" id="prodSaveBtn">Ürünü Ekle</button>
-                        <button type="button" class="btn-outline btn-sm hidden" id="prodCancelEditBtn">İptal</button>
-                    </div>
+                    <div style="display:flex; gap:8px;"><button type="submit" class="btn-espresso btn-sm" id="prodSaveBtn">Ürünü Ekle</button><button type="button" class="btn-outline btn-sm hidden" id="prodCancelEditBtn">İptal</button></div>
                 </form>
                 <div class="prod-mgr-list" id="prodMgrList"></div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL: MÜŞTERİ EKLE / DÜZENLE -->
     <div id="shopModal" class="modal-backdrop hidden">
         <div class="modal modal-lg">
-            <div class="modal-head">
-                <button type="button" class="modal-close" data-close="shopModal">×</button>
-                <h3 id="shopModalTitle">Yeni Müşteri Ekle</h3>
-                <p>Müşteriye özel ürün fiyatları belirleyebilirsiniz (boş bırakılırsa varsayılan fiyat geçerlidir)</p>
-            </div>
+            <div class="modal-head"><button type="button" class="modal-close" data-close="shopModal">×</button><h3 id="shopModalTitle">Yeni Müşteri Ekle</h3></div>
             <form id="shopForm" class="modal-body">
                 <input type="hidden" id="editShopId">
-                <div class="field">
-                    <label for="shopNameInput">Müşteri / Market İsmi</label>
-                    <input type="text" id="shopNameInput" required placeholder="Örn: Berkay Market">
-                </div>
-                <div class="field">
-                    <label>Müşteriye Özel Gizli Fiyatlar (₺)</label>
-                    <div id="shopPricesList" class="price-override-list"></div>
-                </div>
-                <div class="modal-actions">
-                    <button type="button" class="btn-outline" data-close="shopModal">İptal</button>
-                    <button type="submit" class="btn-espresso">Kaydet</button>
-                </div>
+                <div class="field"><label for="shopNameInput">Müşteri / Market İsmi</label><input type="text" id="shopNameInput" required placeholder="Örn: Berkay Market"></div>
+                <div class="field"><label>Müşteriye Özel Gizli Fiyatlar (₺)</label><div id="shopPricesList" class="price-override-list"></div></div>
+                <div class="modal-actions"><button type="button" class="btn-outline" data-close="shopModal">İptal</button><button type="submit" class="btn-espresso">Kaydet</button></div>
             </form>
         </div>
     </div>
 
-    <!-- MODAL: HAREKET DÜZENLE -->
     <div id="editMovModal" class="modal-backdrop hidden">
         <div class="modal">
-            <div class="modal-head">
-                <button type="button" class="modal-close" data-close="editMovModal">×</button>
-                <h3>Hareketi Düzenle</h3>
-            </div>
+            <div class="modal-head"><button type="button" class="modal-close" data-close="editMovModal">×</button><h3>Hareketi Düzenle</h3></div>
             <form id="editMovForm" class="modal-body">
                 <input type="hidden" id="editMovId">
-                <div class="field">
-                    <label for="editMovDate">Tarih</label>
-                    <input type="date" id="editMovDate" required>
-                </div>
-                <div class="field">
-                    <label for="editMovType">İşlem Türü</label>
-                    <select id="editMovType" required>
-                        <option value="verilen">Ürün Verildi (+)</option>
-                        <option value="iade">İade Alındı (-)</option>
-                        <option value="tahsilat">Tahsilat / Ödeme (-)</option>
-                    </select>
-                </div>
-                <div class="field" id="editMovProdWrap">
-                    <label for="editMovProduct">Ürün / Kategori</label>
-                    <select id="editMovProduct"></select>
-                </div>
-                <div class="field">
-                    <label id="editMovAmountLabel" for="editMovAmount">Adet / Tutar</label>
-                    <input type="number" id="editMovAmount" min="0.01" step="0.01" required>
-                </div>
-                <div class="field">
-                    <label for="editMovCustomNote">Açıklama</label>
-                    <input type="text" id="editMovCustomNote" placeholder="İsteğe bağlı açıklama">
-                </div>
-                <div class="modal-actions">
-                    <button type="button" class="btn-outline" data-close="editMovModal">İptal</button>
-                    <button type="submit" class="btn-espresso">Güncelle</button>
-                </div>
+                <div class="field"><label for="editMovDate">Tarih</label><input type="date" id="editMovDate" required></div>
+                <div class="field"><label for="editMovType">İşlem Türü</label><select id="editMovType" required><option value="verilen">Ürün Verildi (+)</option><option value="iade">İade Alındı (-)</option><option value="tahsilat">Tahsilat / Ödeme (-)</option></select></div>
+                <div class="field" id="editMovProdWrap"><label for="editMovProduct">Ürün / Kategori</label><select id="editMovProduct"></select></div>
+                <div class="field"><label id="editMovAmountLabel" for="editMovAmount">Adet / Tutar</label><input type="number" id="editMovAmount" min="0.01" step="0.01" required></div>
+                <div class="field"><label for="editMovCustomNote">Açıklama</label><input type="text" id="editMovCustomNote" placeholder="İsteğe bağlı açıklama"></div>
+                <div class="modal-actions"><button type="button" class="btn-outline" data-close="editMovModal">İptal</button><button type="submit" class="btn-espresso">Güncelle</button></div>
             </form>
         </div>
     </div>
 
-    <!-- MODAL: ONAY -->
     <div id="confirmModal" class="modal-backdrop hidden">
         <div class="modal">
             <div class="modal-body" style="text-align:center;">
                 <h3 id="confirmTitle" style="font-size:17px; color:var(--espresso-dark);">Emin misiniz?</h3>
                 <p id="confirmText" style="font-size:13px; color:var(--muted);">Bu işlem Geri Al butonu ile geri alınabilir.</p>
-                <div class="modal-actions">
-                    <button type="button" id="confirmCancelBtn" class="btn-outline">Vazgeç</button>
-                    <button type="button" id="confirmOkBtn" class="btn-danger-solid">Onayla</button>
-                </div>
+                <div class="modal-actions"><button type="button" id="confirmCancelBtn" class="btn-outline">Vazgeç</button><button type="button" id="confirmOkBtn" class="btn-danger-solid">Onayla</button></div>
             </div>
         </div>
     </div>
 
-    <!-- TOAST BİLDİRİMİ -->
     <div id="toast" class="toast hidden">
         <span id="toastMsg"></span>
         <button type="button" id="toastUndoBtn" class="toast-undo hidden">Geri Al</button>
@@ -1466,7 +581,6 @@
     <script>
         (function () {
             "use strict";
-
             var STORAGE_KEY = "firin_ankara_state_v4";
             var UNDO_KEY = "firin_ankara_undo_v4";
             var MAX_UNDO = 20;
@@ -1477,12 +591,8 @@
                 return new Date(d.getTime() - off * 60000).toISOString().split("T")[0];
             }
 
-            // Varsayılan başlangıç verisi (sadece localStorage boşsa yüklenir)
             var DEFAULT_STATE = {
-                admin: {
-                    username: "fırınankara",
-                    password: "nazlıoğlu06"
-                },
+                admin: { username: "fırınankara", password: "nazlıoğlu06" },
                 products: [
                     { id: "ekmek", name: "Ekmek", defaultPrice: 10 },
                     { id: "pogaca", name: "Poğaça", defaultPrice: 15 },
@@ -1495,12 +605,7 @@
                     { id: "sahin-market", name: "Şahin Market", prices: { ekmek: 15 } },
                     { id: "x-market", name: "X Market", prices: { ekmek: 10 } }
                 ],
-                movements: [
-                    { id: "m-b1", shopId: "berkay-market", productId: "ekmek", type: "verilen", amount: 100, date: "2026-12-22", customNote: "", createdAt: 1 },
-                    { id: "m-b2", shopId: "berkay-market", productId: "pogaca", type: "verilen", amount: 20, date: "2026-12-22", customNote: "", createdAt: 2 },
-                    { id: "m-x1", shopId: "x-market", productId: "ekmek", type: "verilen", amount: 200, date: "2026-12-20", customNote: "", createdAt: 3 },
-                    { id: "m-x2", shopId: "x-market", productId: null, type: "tahsilat", amount: 2000, date: "2026-12-21", customNote: "Nakit ödendi", createdAt: 4 }
-                ]
+                movements: []
             };
 
             function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -1510,14 +615,10 @@
                     var raw = localStorage.getItem(STORAGE_KEY);
                     if (!raw) return clone(DEFAULT_STATE);
                     var p = JSON.parse(raw);
-                    if (!p || !Array.isArray(p.shops) || !Array.isArray(p.movements) || !Array.isArray(p.products)) {
-                        return clone(DEFAULT_STATE);
-                    }
+                    if (!p || !Array.isArray(p.shops) || !Array.isArray(p.movements) || !Array.isArray(p.products)) return clone(DEFAULT_STATE);
                     if (!p.admin) p.admin = clone(DEFAULT_STATE.admin);
                     return p;
-                } catch (e) {
-                    return clone(DEFAULT_STATE);
-                }
+                } catch (e) { return clone(DEFAULT_STATE); }
             }
 
             function loadUndoStack() {
@@ -1525,9 +626,7 @@
                     var raw = localStorage.getItem(UNDO_KEY);
                     var arr = raw ? JSON.parse(raw) : [];
                     return Array.isArray(arr) ? arr.slice(-MAX_UNDO) : [];
-                } catch (e) {
-                    return [];
-                }
+                } catch (e) { return []; }
             }
 
             var state = loadState();
@@ -1535,7 +634,7 @@
             var isAdmin = false;
             var activeView = "shops";
             var selectedShopId = null;
-            var activeDate = "2026-12-22";
+            var activeDate = todayISO();
             var breakdownMode = "day";
             var showDebtOnly = false;
             var showCustomPricesPanel = false;
@@ -1547,17 +646,11 @@
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
                     localStorage.setItem(UNDO_KEY, JSON.stringify(undoStack));
-                } catch (e) {
-                    showToast("Cihaz hafızasına kaydedilemedi.", false);
-                }
+                } catch (e) { showToast("Cihaz hafızasına kaydedilemedi.", false); }
             }
 
             function pushUndo() {
-                undoStack.push(JSON.stringify({
-                    products: state.products,
-                    shops: state.shops,
-                    movements: state.movements
-                }));
+                undoStack.push(JSON.stringify({ products: state.products, shops: state.shops, movements: state.movements }));
                 if (undoStack.length > MAX_UNDO) undoStack.shift();
                 try { localStorage.setItem(UNDO_KEY, JSON.stringify(undoStack)); } catch (e) {}
                 updateUndoBtn();
@@ -1567,123 +660,49 @@
                 if (!isAdmin || undoStack.length === 0) return;
                 try {
                     var prev = JSON.parse(undoStack.pop());
-                    state.products = prev.products;
-                    state.shops = prev.shops;
-                    state.movements = prev.movements;
-                    saveState();
-                    updateUndoBtn();
-                    if (activeView === "detail" && !getShopById(selectedShopId)) {
-                        goHome();
-                    } else {
-                        render();
-                    }
+                    state.products = prev.products; state.shops = prev.shops; state.movements = prev.movements;
+                    saveState(); updateUndoBtn();
+                    if (activeView === "detail" && !getShopById(selectedShopId)) goHome(); else render();
                     renderProductsModal();
                     showToast("Son işlem geri alındı.", false);
-                } catch (e) {
-                    showToast("Geri alma başarısız.", false);
-                }
+                } catch (e) { showToast("Geri alma başarısız.", false); }
             }
 
             function updateUndoBtn() {
                 var btn = document.getElementById("undoBtn");
                 btn.disabled = undoStack.length === 0;
                 btn.classList.toggle("hidden", !isAdmin);
-                btn.title = undoStack.length > 0 ? "Geri al (" + undoStack.length + " adım)" : "Geri alınacak işlem yok";
             }
 
-            function normalize(s) {
-                return (s || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("tr-TR");
-            }
-
-            function formatTL(val) {
-                return (Number(val) || 0).toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " ₺";
-            }
-
-            function formatNum(val) {
-                return (Number(val) || 0).toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-            }
-
-            function formatDateTR(iso) {
-                if (!iso) return "-";
-                var p = iso.split("-");
-                return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : iso;
-            }
-
-            function shiftDate(iso, deltaDays) {
-                var p = (iso || todayISO()).split("-").map(Number);
-                var d = new Date(p[0], p[1] - 1, p[2]);
-                d.setDate(d.getDate() + deltaDays);
-                var off = d.getTimezoneOffset();
-                return new Date(d.getTime() - off * 60000).toISOString().split("T")[0];
-            }
-
-            function escapeHtml(text) {
-                var div = document.createElement("div");
-                div.textContent = text == null ? "" : String(text);
-                return div.innerHTML;
-            }
-
-            function getProductById(id) {
-                for (var i = 0; i < state.products.length; i++) {
-                    if (state.products[i].id === id) return state.products[i];
-                }
-                return null;
-            }
-
-            function getShopById(id) {
-                for (var i = 0; i < state.shops.length; i++) {
-                    if (state.shops[i].id === id) return state.shops[i];
-                }
-                return null;
-            }
-
-            function getUnitPrice(shop, productId) {
-                if (shop && shop.prices && shop.prices[productId] !== undefined && shop.prices[productId] !== null && shop.prices[productId] !== "") {
-                    return Number(shop.prices[productId]) || 0;
-                }
-                var prod = getProductById(productId);
-                return prod ? (Number(prod.defaultPrice) || 0) : 0;
-            }
-
-            function getProductName(productId) {
-                var p = getProductById(productId);
-                return p ? p.name : "Ürün";
-            }
-
-            function buildAutoNote(shopName, type, productId, amount) {
-                if (type === "tahsilat") return shopName + " " + formatTL(amount) + " tahsilat yaptı";
-                var pName = getProductName(productId);
-                if (type === "verilen") return shopName + " " + formatNum(amount) + " " + pName + " verildi";
-                return shopName + " " + formatNum(amount) + " " + pName + " iade yaptı";
-            }
+            function normalize(s) { return (s || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("tr-TR"); }
+            function formatTL(val) { return (Number(val) || 0).toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " ₺"; }
+            function formatNum(val) { return (Number(val) || 0).toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+            function formatDateTR(iso) { if (!iso) return "-"; var p = iso.split("-"); return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : iso; }
+            function shiftDate(iso, dDays) { var p = (iso || todayISO()).split("-").map(Number); var d = new Date(p[0], p[1] - 1, p[2]); d.setDate(d.getDate() + dDays); var off = d.getTimezoneOffset(); return new Date(d.getTime() - off * 60000).toISOString().split("T")[0]; }
+            function escapeHtml(text) { var div = document.createElement("div"); div.textContent = text == null ? "" : String(text); return div.innerHTML; }
+            function getProductById(id) { for (var i = 0; i < state.products.length; i++) if (state.products[i].id === id) return state.products[i]; return null; }
+            function getShopById(id) { for (var i = 0; i < state.shops.length; i++) if (state.shops[i].id === id) return state.shops[i]; return null; }
+            function getUnitPrice(shop, pid) { if (shop && shop.prices && shop.prices[pid] !== undefined && shop.prices[pid] !== null && shop.prices[pid] !== "") return Number(shop.prices[pid]) || 0; var p = getProductById(pid); return p ? (Number(p.defaultPrice) || 0) : 0; }
+            function getProductName(pid) { var p = getProductById(pid); return p ? p.name : "Ürün"; }
+            function buildAutoNote(name, type, pid, amt) { if (type === "tahsilat") return name + " " + formatTL(amt) + " tahsilat yaptı"; var pn = getProductName(pid); return type === "verilen" ? name + " " + formatNum(amt) + " " + pn + " verildi" : name + " " + formatNum(amt) + " " + pn + " iade yaptı"; }
 
             function getShopStats(shopId, dateFilter) {
                 var shop = getShopById(shopId);
                 var res = { given: 0, ret: 0, paid: 0, debt: 0, balance: 0, byProd: {} };
                 if (!shop) return res;
-
                 state.movements.forEach(function (m) {
                     if (m.shopId !== shopId) return;
                     if (dateFilter && m.date !== dateFilter) return;
                     var a = Number(m.amount) || 0;
-                    if (m.type === "tahsilat") {
-                        res.paid += a;
-                    } else {
+                    if (m.type === "tahsilat") res.paid += a;
+                    else {
                         var pid = m.productId || (state.products[0] ? state.products[0].id : "ekmek");
                         var unit = getUnitPrice(shop, pid);
                         if (!res.byProd[pid]) res.byProd[pid] = { given: 0, ret: 0, price: unit };
-                        if (m.type === "verilen") {
-                            res.given += a;
-                            res.debt += a * unit;
-                            res.byProd[pid].given += a;
-                        } else if (m.type === "iade") {
-                            res.ret += a;
-                            res.debt -= a * unit;
-                            res.byProd[pid].ret += a;
-                        }
+                        if (m.type === "verilen") { res.given += a; res.debt += a * unit; res.byProd[pid].given += a; }
+                        else if (m.type === "iade") { res.ret += a; res.debt -= a * unit; res.byProd[pid].ret += a; }
                     }
                 });
-
                 res.debt = Math.max(0, res.debt);
                 res.balance = Math.max(0, res.debt - res.paid);
                 return res;
@@ -1700,13 +719,7 @@
 
             function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
             function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
-
-            function askConfirm(title, text, onOk) {
-                document.getElementById("confirmTitle").textContent = title;
-                document.getElementById("confirmText").textContent = text;
-                pendingConfirmFn = onOk;
-                openModal("confirmModal");
-            }
+            function askConfirm(t, tx, fn) { document.getElementById("confirmTitle").textContent = t; document.getElementById("confirmText").textContent = tx; pendingConfirmFn = fn; openModal("confirmModal"); }
 
             function setActiveDate(iso) {
                 activeDate = iso || todayISO();
@@ -1722,8 +735,7 @@
                 selectEl.innerHTML = "";
                 state.products.forEach(function (p) {
                     var opt = document.createElement("option");
-                    opt.value = p.id;
-                    opt.textContent = p.name;
+                    opt.value = p.id; opt.textContent = p.name;
                     if (p.id === selectedId) opt.selected = true;
                     selectEl.appendChild(opt);
                 });
@@ -1737,23 +749,18 @@
                 var isTah = type === "tahsilat";
                 document.getElementById("movProductWrap").classList.toggle("hidden", isTah);
                 document.getElementById("movAmountLabel").textContent = isTah ? "Tahsilat Tutarı (₺)" : "Adet";
-                document.getElementById("autoNotePreview").textContent =
-                    (shop && amt > 0) ? buildAutoNote(shop.name, type, pid, amt) : "-";
+                document.getElementById("autoNotePreview").textContent = (shop && amt > 0) ? buildAutoNote(shop.name, type, pid, amt) : "-";
             }
 
             function goHome() {
-                selectedShopId = null;
-                activeView = "shops";
+                selectedShopId = null; activeView = "shops";
                 document.getElementById("viewShops").classList.remove("hidden");
                 document.getElementById("viewDetail").classList.add("hidden");
                 render();
             }
 
             function openShopDetail(shopId) {
-                selectedShopId = shopId;
-                activeView = "detail";
-                showCustomPricesPanel = false;
-                editingCustomPriceProdId = null;
+                selectedShopId = shopId; activeView = "detail"; showCustomPricesPanel = false; editingCustomPriceProdId = null;
                 document.getElementById("viewShops").classList.add("hidden");
                 document.getElementById("viewDetail").classList.remove("hidden");
                 document.getElementById("movDate").value = activeDate;
@@ -1778,16 +785,11 @@
             }
 
             function render() {
-                var shops = state.shops.slice().sort(function (a, b) {
-                    return a.name.localeCompare(b.name, "tr");
-                });
-
-                var dayTotG = 0, dayTotR = 0, dayTotP = 0;
-                var allTotG = 0, allTotR = 0, allTotP = 0, allTotB = 0;
+                var shops = state.shops.slice().sort(function (a, b) { return a.name.localeCompare(b.name, "tr"); });
+                var dayTotG = 0, dayTotR = 0, dayTotP = 0, allTotG = 0, allTotR = 0, allTotP = 0, allTotB = 0;
 
                 var rows = shops.map(function (s) {
-                    var day = getShopStats(s.id, activeDate);
-                    var all = getShopStats(s.id, null);
+                    var day = getShopStats(s.id, activeDate), all = getShopStats(s.id, null);
                     dayTotG += day.given; dayTotR += day.ret; dayTotP += day.paid;
                     allTotG += all.given; allTotR += all.ret; allTotP += all.paid; allTotB += all.balance;
                     return { shop: s, day: day, all: all };
@@ -1802,16 +804,10 @@
                 document.getElementById("kpiAllBalance").textContent = formatTL(allTotB);
 
                 var q = normalize(document.getElementById("searchInput").value);
-                var filtered = rows.filter(function (r) {
-                    var matchQ = normalize(r.shop.name).indexOf(q) !== -1;
-                    var matchD = !showDebtOnly || r.all.balance > 0;
-                    return matchQ && matchD;
-                });
+                var filtered = rows.filter(function (r) { return normalize(r.shop.name).indexOf(q) !== -1 && (!showDebtOnly || r.all.balance > 0); });
 
-                var tbody = document.getElementById("shopsTableBody");
-                var cards = document.getElementById("shopsCardList");
-                tbody.innerHTML = "";
-                cards.innerHTML = "";
+                var tbody = document.getElementById("shopsTableBody"), cards = document.getElementById("shopsCardList");
+                tbody.innerHTML = ""; cards.innerHTML = "";
 
                 if (filtered.length === 0) {
                     tbody.innerHTML = '<tr><td colspan="9" class="empty-state">Kriterlere uygun müşteri bulunamadı.</td></tr>';
@@ -1819,86 +815,39 @@
                 }
 
                 filtered.forEach(function (r, idx) {
-                    var s = r.shop, d = r.day, a = r.all;
-                    var isPaid = a.balance <= 0;
-                    var badgeCls = isPaid ? "badge-paid" : "badge-debt";
-                    var statusText = isPaid ? "Ödendi" : "Borçlu";
-                    var editBtn = isAdmin ? '<button type="button" class="btn-outline btn-sm" data-edit-shop="' + s.id + '" title="İsim ve fiyatları düzenle">✎</button>' : '';
-                    var delBtn = isAdmin ? '<button type="button" class="btn-danger btn-sm" data-del-shop="' + s.id + '" title="Müşteriyi sil">🗑</button>' : '';
+                    var s = r.shop, d = r.day, a = r.all, isPaid = a.balance <= 0;
+                    var badgeCls = isPaid ? "badge-paid" : "badge-debt", statusText = isPaid ? "Ödendi" : "Borçlu";
+                    var editBtn = isAdmin ? '<button type="button" class="btn-outline btn-sm" data-edit-shop="' + s.id + '">✎</button>' : '';
+                    var delBtn = isAdmin ? '<button type="button" class="btn-danger btn-sm" data-del-shop="' + s.id + '">🗑</button>' : '';
 
-                    var tr = document.createElement("tr");
-                    tr.className = "clickable";
-                    tr.onclick = function () { openShopDetail(s.id); };
+                    var tr = document.createElement("tr"); tr.className = "clickable"; tr.onclick = function () { openShopDetail(s.id); };
                     tr.innerHTML =
                         '<td style="color:var(--muted); font-weight:700;">' + (idx + 1) + '</td>' +
                         '<td><div style="display:flex; align-items:center; gap:6px;"><strong>' + escapeHtml(s.name) + '</strong>' + editBtn + delBtn + '</div></td>' +
-                        '<td class="text-right"><strong>' + formatNum(d.given) + '</strong></td>' +
-                        '<td class="text-right text-blue">' + formatNum(d.ret) + '</td>' +
-                        '<td class="text-right text-green">' + formatTL(d.paid) + '</td>' +
-                        '<td class="text-right">' + formatNum(a.given) + '</td>' +
-                        '<td class="text-right text-green">' + formatTL(a.paid) + '</td>' +
+                        '<td class="text-right"><strong>' + formatNum(d.given) + '</strong></td><td class="text-right text-blue">' + formatNum(d.ret) + '</td><td class="text-right text-green">' + formatTL(d.paid) + '</td>' +
+                        '<td class="text-right">' + formatNum(a.given) + '</td><td class="text-right text-green">' + formatTL(a.paid) + '</td>' +
                         '<td class="text-right ' + (isPaid ? "text-green" : "text-red") + '"><strong>' + formatTL(a.balance) + '</strong></td>' +
                         '<td class="text-center"><span class="badge ' + badgeCls + '">' + statusText + '</span></td>';
                     tbody.appendChild(tr);
 
-                    var card = document.createElement("div");
-                    card.className = "card shop-card";
-                    card.onclick = function () { openShopDetail(s.id); };
+                    var card = document.createElement("div"); card.className = "card shop-card"; card.onclick = function () { openShopDetail(s.id); };
                     card.innerHTML =
-                        '<div class="shop-card-top">' +
-                            '<div class="shop-name-row"><span>' + escapeHtml(s.name) + '</span>' + editBtn + delBtn + '</div>' +
-                            '<span class="badge ' + badgeCls + '">' + statusText + '</span>' +
-                        '</div>' +
+                        '<div class="shop-card-top"><div class="shop-name-row"><span>' + escapeHtml(s.name) + '</span>' + editBtn + delBtn + '</div><span class="badge ' + badgeCls + '">' + statusText + '</span></div>' +
                         '<div class="shop-split-grid">' +
-                            '<div class="split-box">' +
-                                '<strong class="title">Güncel (' + formatDateTR(activeDate) + ')</strong>' +
-                                '<div class="split-row"><span>Verilen:</span><strong>' + formatNum(d.given) + '</strong></div>' +
-                                '<div class="split-row"><span>İade:</span><strong class="text-blue">' + formatNum(d.ret) + '</strong></div>' +
-                                '<div class="split-row"><span>Tahsilat:</span><strong class="text-green">' + formatTL(d.paid) + '</strong></div>' +
-                            '</div>' +
-                            '<div class="split-box">' +
-                                '<strong class="title">Total (Genel)</strong>' +
-                                '<div class="split-row"><span>Verilen:</span><strong>' + formatNum(a.given) + '</strong></div>' +
-                                '<div class="split-row"><span>Tahsilat:</span><strong class="text-green">' + formatTL(a.paid) + '</strong></div>' +
-                                '<div class="split-row"><span>Borç:</span><strong class="' + (isPaid ? "text-green" : "text-red") + '">' + formatTL(a.balance) + '</strong></div>' +
-                            '</div>' +
+                            '<div class="split-box"><strong class="title">Güncel (' + formatDateTR(activeDate) + ')</strong><div class="split-row"><span>Verilen:</span><strong>' + formatNum(d.given) + '</strong></div><div class="split-row"><span>İade:</span><strong class="text-blue">' + formatNum(d.ret) + '</strong></div><div class="split-row"><span>Tahsilat:</span><strong class="text-green">' + formatTL(d.paid) + '</strong></div></div>' +
+                            '<div class="split-box"><strong class="title">Total (Genel)</strong><div class="split-row"><span>Verilen:</span><strong>' + formatNum(a.given) + '</strong></div><div class="split-row"><span>Tahsilat:</span><strong class="text-green">' + formatTL(a.paid) + '</strong></div><div class="split-row"><span>Borç:</span><strong class="' + (isPaid ? "text-green" : "text-red") + '">' + formatTL(a.balance) + '</strong></div></div>' +
                         '</div>';
                     cards.appendChild(card);
                 });
 
-                var eBtns = document.querySelectorAll("[data-edit-shop]");
-                for (var i = 0; i < eBtns.length; i++) {
-                    (function (btn) {
-                        btn.onclick = function (e) {
-                            e.stopPropagation();
-                            openEditShopModal(btn.getAttribute("data-edit-shop"));
-                        };
-                    })(eBtns[i]);
-                }
-
-                var dBtns = document.querySelectorAll("[data-del-shop]");
-                for (var j = 0; j < dBtns.length; j++) {
-                    (function (btn) {
-                        btn.onclick = function (e) {
-                            e.stopPropagation();
-                            confirmDeleteShop(btn.getAttribute("data-del-shop"));
-                        };
-                    })(dBtns[j]);
-                }
-
-                if (activeView === "detail" && selectedShopId) {
-                    renderDetail();
-                }
+                document.querySelectorAll("[data-edit-shop]").forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); openShopModal(b.getAttribute("data-edit-shop")); }; });
+                document.querySelectorAll("[data-del-shop]").forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); confirmDeleteShop(b.getAttribute("data-del-shop")); }; });
+                if (activeView === "detail" && selectedShopId) renderDetail();
             }
 
             function renderDetail() {
-                var shop = getShopById(selectedShopId);
-                if (!shop) { goHome(); return; }
-
-                var day = getShopStats(shop.id, activeDate);
-                var all = getShopStats(shop.id, null);
-                var isPaid = all.balance <= 0;
-
+                var shop = getShopById(selectedShopId); if (!shop) { goHome(); return; }
+                var day = getShopStats(shop.id, activeDate), all = getShopStats(shop.id, null), isPaid = all.balance <= 0;
                 document.getElementById("detailName").textContent = shop.name;
                 document.getElementById("detailPriceBadge").classList.toggle("hidden", !isAdmin);
                 document.getElementById("toggleCustomPricesBtn").classList.toggle("hidden", !isAdmin);
@@ -1907,25 +856,18 @@
                 document.getElementById("deleteShopDetailBtn").classList.toggle("hidden", !isAdmin);
                 document.getElementById("movFormCard").classList.toggle("hidden", !isAdmin);
 
-                var customCount = shop.prices ? Object.keys(shop.prices).filter(function (pid) {
-                    return shop.prices[pid] !== undefined && shop.prices[pid] !== null && shop.prices[pid] !== "";
-                }).length : 0;
-                document.getElementById("detailPriceBadge").textContent =
-                    customCount > 0 ? (customCount + " Özel Fiyat Tanımlı") : "Varsayılan Fiyatlar";
-
+                var customCount = shop.prices ? Object.keys(shop.prices).filter(function (pid) { return shop.prices[pid] !== undefined && shop.prices[pid] !== null && shop.prices[pid] !== ""; }).length : 0;
+                document.getElementById("detailPriceBadge").textContent = customCount > 0 ? (customCount + " Özel Fiyat Tanımlı") : "Varsayılan Fiyatlar";
                 document.getElementById("customPricesPanel").classList.toggle("hidden", !(isAdmin && showCustomPricesPanel));
-                if (isAdmin && showCustomPricesPanel) {
-                    renderCustomPricesPanel(shop);
-                }
+                if (isAdmin && showCustomPricesPanel) renderCustomPricesPanel(shop);
 
-                var statusBadge = document.getElementById("detailStatusBadge");
-                statusBadge.textContent = isPaid ? "Ödendi (0 ₺)" : "Total Borç: " + formatTL(all.balance);
-                statusBadge.className = "badge " + (isPaid ? "badge-paid" : "badge-debt");
+                var sb = document.getElementById("detailStatusBadge");
+                sb.textContent = isPaid ? "Ödendi (0 ₺)" : "Total Borç: " + formatTL(all.balance);
+                sb.className = "badge " + (isPaid ? "badge-paid" : "badge-debt");
 
                 document.getElementById("dDayGiven").textContent = formatNum(day.given);
                 document.getElementById("dDayReturn").textContent = formatNum(day.ret);
                 document.getElementById("dDayPaid").textContent = formatTL(day.paid);
-
                 document.getElementById("dAllGiven").textContent = formatNum(all.given);
                 document.getElementById("dAllReturn").textContent = formatNum(all.ret);
                 document.getElementById("dAllPaid").textContent = formatTL(all.paid);
@@ -1936,40 +878,25 @@
                 populateProductSelect(document.getElementById("movProduct"), document.getElementById("movProduct").value);
                 updateAutoNotePreview();
 
-                // Ürün Kırılımı
                 var breakStats = breakdownMode === "day" ? day : all;
                 document.getElementById("breakDayBtn").className = breakdownMode === "day" ? "btn-espresso btn-sm" : "btn-outline btn-sm";
                 document.getElementById("breakAllBtn").className = breakdownMode === "all" ? "btn-espresso btn-sm" : "btn-outline btn-sm";
-                var grid = document.getElementById("prodBreakdownGrid");
-                grid.innerHTML = "";
-                var hasAnyProd = false;
+                var grid = document.getElementById("prodBreakdownGrid"); grid.innerHTML = ""; var hasAny = false;
                 state.products.forEach(function (p) {
                     var info = breakStats.byProd[p.id];
                     if (!info && breakdownMode === "day") return;
-                    hasAnyProd = true;
-                    var g = info ? info.given : 0;
-                    var r = info ? info.ret : 0;
-                    var unit = getUnitPrice(shop, p.id);
-                    var chip = document.createElement("div");
-                    chip.className = "prod-chip";
-                    chip.innerHTML =
-                        '<strong class="p-title"><span>' + escapeHtml(p.name) + '</span>' +
-                        (isAdmin ? '<span style="font-size:11px; color:var(--muted);">' + formatTL(unit) + '</span>' : '') + '</strong>' +
+                    hasAny = true;
+                    var g = info ? info.given : 0, r = info ? info.ret : 0, unit = getUnitPrice(shop, p.id);
+                    var chip = document.createElement("div"); chip.className = "prod-chip";
+                    chip.innerHTML = '<strong class="p-title"><span>' + escapeHtml(p.name) + '</span>' + (isAdmin ? '<span style="font-size:11px; color:var(--muted);">' + formatTL(unit) + '</span>' : '') + '</strong>' +
                         '<div class="prod-chip-row"><span>Verilen:</span><strong>' + formatNum(g) + '</strong></div>' +
                         '<div class="prod-chip-row"><span>İade:</span><strong class="text-blue">' + formatNum(r) + '</strong></div>' +
                         '<div class="prod-chip-row"><span>Net:</span><strong>' + formatNum(Math.max(0, g - r)) + '</strong></div>';
                     grid.appendChild(chip);
                 });
-                if (!hasAnyProd) {
-                    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1; padding:12px;">Seçili gün için ürün hareketi yok (0).</div>';
-                }
+                if (!hasAny) grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1; padding:12px;">Seçili gün için ürün hareketi yok (0).</div>';
 
-                // Hareketler ve Gün Gün Özet
-                var movs = state.movements.filter(function (m) { return m.shopId === shop.id; })
-                    .sort(function (a, b) {
-                        return (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0);
-                    });
-
+                var movs = state.movements.filter(function (m) { return m.shopId === shop.id; }).sort(function (a, b) { return (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0); });
                 var dailyMap = {};
                 movs.forEach(function (m) {
                     var k = m.date || "tarihsiz";
@@ -1979,949 +906,246 @@
                     else if (m.type === "iade") dailyMap[k].ret += a;
                     else if (m.type === "tahsilat") dailyMap[k].paid += a;
                 });
-
-                var dList = Object.keys(dailyMap).map(function (k) { return dailyMap[k]; })
-                    .sort(function (a, b) { return b.date.localeCompare(a.date); });
+                var dList = Object.keys(dailyMap).map(function (k) { return dailyMap[k]; }).sort(function (a, b) { return b.date.localeCompare(a.date); });
                 document.getElementById("dailyCount").textContent = dList.length + " Gün";
-                var dBody = document.getElementById("dailySummaryBody");
-                dBody.innerHTML = "";
-                if (dList.length === 0) {
-                    dBody.innerHTML = '<tr><td colspan="4" class="empty-state">Henüz günlük kayıt yok.</td></tr>';
-                } else {
-                    dList.forEach(function (d) {
-                        var tr = document.createElement("tr");
-                        if (d.date === activeDate) tr.style.background = "var(--gold-bg)";
-                        tr.innerHTML =
-                            '<td><strong>' + formatDateTR(d.date) + '</strong></td>' +
-                            '<td class="text-right text-amber"><strong>' + (d.given > 0 ? formatNum(d.given) + " Adet" : "-") + '</strong></td>' +
-                            '<td class="text-right text-blue"><strong>' + (d.ret > 0 ? formatNum(d.ret) + " Adet" : "-") + '</strong></td>' +
-                            '<td class="text-right text-green"><strong>' + (d.paid > 0 ? formatTL(d.paid) : "-") + '</strong></td>';
-                        dBody.appendChild(tr);
-                    });
-                }
-
-                document.getElementById("movCount").textContent = movs.length + " Kayıt";
-                var movList = document.getElementById("movList");
-                movList.innerHTML = "";
-                if (movs.length === 0) {
-                    movList.innerHTML = '<div class="empty-state">Bu müşteriye ait henüz bir hareket yok.</div>';
-                } else {
-                    movs.forEach(function (m) {
-                        var a = Number(m.amount) || 0;
-                        var pid = m.productId || (state.products[0] ? state.products[0].id : "ekmek");
-                        var unit = getUnitPrice(shop, pid);
-                        var typeText = "Verilen", badgeCls = "badge-verilen", effText = "", effCls = "text-red";
-                        if (m.type === "verilen") {
-                            effText = "+" + formatTL(a * unit) + " borç";
-                        } else if (m.type === "iade") {
-                            typeText = "İade"; badgeCls = "badge-iade";
-                            effText = "-" + formatTL(a * unit) + " düşüldü"; effCls = "text-blue";
-                        } else {
-                            typeText = "Tahsilat"; badgeCls = "badge-tahsilat";
-                            effText = "-" + formatTL(a) + " ödendi"; effCls = "text-green";
-                        }
-
-                        var prodBadge = m.type !== "tahsilat"
-                            ? '<span class="badge badge-prod">' + escapeHtml(getProductName(pid)) + '</span>'
-                            : '';
-
-                        var row = document.createElement("div");
-                        row.className = "mov-item " + m.type;
-                        row.innerHTML =
-                            '<div>' +
-                                '<div class="mov-top">' +
-                                    '<span class="badge ' + badgeCls + '">' + typeText + '</span>' +
-                                    prodBadge +
-                                    '<strong>' + formatDateTR(m.date) + '</strong>' +
-                                '</div>' +
-                                '<div class="mov-note">' + escapeHtml(buildAutoNote(shop.name, m.type, pid, a)) + '</div>' +
-                                (m.customNote ? '<div class="mov-custom">Açıklama: ' + escapeHtml(m.customNote) + '</div>' : '') +
-                            '</div>' +
-                            '<div class="mov-right">' +
-                                '<span class="mov-effect ' + effCls + '">' + effText + '</span>' +
-                                (isAdmin
-                                    ? '<button type="button" class="btn-outline btn-sm" data-edit-mov="' + m.id + '">Düzenle</button>' +
-                                      '<button type="button" class="btn-danger btn-sm" data-del-mov="' + m.id + '">Sil</button>'
-                                    : '') +
-                            '</div>';
-                        movList.appendChild(row);
-                    });
-
-                    var eBtns = movList.querySelectorAll("[data-edit-mov]");
-                    for (var j = 0; j < eBtns.length; j++) {
-                        (function (b) { b.onclick = function () { openEditMovModal(b.getAttribute("data-edit-mov")); }; })(eBtns[j]);
-                    }
-                    var dBtns = movList.querySelectorAll("[data-del-mov]");
-                    for (var k = 0; k < dBtns.length; k++) {
-                        (function (b) { b.onclick = function () { confirmDeleteMov(b.getAttribute("data-del-mov")); }; })(dBtns[k]);
-                    }
-                }
-            }
-
-            // Ürün Yönetimi Modalı
-            function renderProductsModal() {
-                var list = document.getElementById("prodMgrList");
-                list.innerHTML = "";
-                state.products.forEach(function (p) {
-                    var row = document.createElement("div");
-                    row.className = "prod-mgr-row";
-                    row.innerHTML =
-                        '<div><strong>' + escapeHtml(p.name) + '</strong> <span style="color:var(--muted); font-size:12px;">• Varsayılan: ' + formatTL(p.defaultPrice) + '</span></div>' +
-                        '<div style="display:flex; gap:6px;">' +
-                            '<button type="button" class="btn-outline btn-sm" data-edit-prod="' + p.id + '">Düzenle</button>' +
-                            '<button type="button" class="btn-danger btn-sm" data-del-prod="' + p.id + '">Sil</button>' +
-                        '</div>';
-                    list.appendChild(row);
+                var dBody = document.getElementById("dailySummaryBody"); dBody.innerHTML = "";
+                if (dList.length === 0) dBody.innerHTML = '<tr><td colspan="4" class="empty-state">Henüz günlük kayıt yok.</td></tr>';
+                else dList.forEach(function (d) {
+                    var tr = document.createElement("tr"); if (d.date === activeDate) tr.style.background = "var(--gold-bg)";
+                    tr.innerHTML = '<td><strong>' + formatDateTR(d.date) + '</strong></td><td class="text-right text-amber"><strong>' + (d.given > 0 ? formatNum(d.given) + " Adet" : "-") + '</strong></td><td class="text-right text-blue"><strong>' + (d.ret > 0 ? formatNum(d.ret) + " Adet" : "-") + '</strong></td><td class="text-right text-green"><strong>' + (d.paid > 0 ? formatTL(d.paid) : "-") + '</strong></td>';
+                    dBody.appendChild(tr);
                 });
 
-                var eb = list.querySelectorAll("[data-edit-prod]");
-                for (var i = 0; i < eb.length; i++) {
-                    (function (b) {
-                        b.onclick = function () {
-                            var p = getProductById(b.getAttribute("data-edit-prod"));
-                            if (!p) return;
-                            document.getElementById("editProdId").value = p.id;
-                            document.getElementById("prodNameInput").value = p.name;
-                            document.getElementById("prodPriceInput").value = p.defaultPrice;
-                            document.getElementById("prodFormTitle").textContent = "Ürünü Düzenle: " + p.name;
-                            document.getElementById("prodSaveBtn").textContent = "Güncelle";
-                            document.getElementById("prodCancelEditBtn").classList.remove("hidden");
-                        };
-                    })(eb[i]);
-                }
+                document.getElementById("movCount").textContent = movs.length + " Kayıt";
+                var movList = document.getElementById("movList"); movList.innerHTML = "";
+                if (movs.length === 0) movList.innerHTML = '<div class="empty-state">Bu müşteriye ait henüz bir hareket yok.</div>';
+                else movs.forEach(function (m) {
+                    var a = Number(m.amount) || 0, pid = m.productId || (state.products[0] ? state.products[0].id : "ekmek"), unit = getUnitPrice(shop, pid);
+                    var typeText = "Verilen", badgeCls = "badge-verilen", effText = "+" + formatTL(a * unit) + " borç", effCls = "text-red";
+                    if (m.type === "iade") { typeText = "İade"; badgeCls = "badge-iade"; effText = "-" + formatTL(a * unit) + " düşüldü"; effCls = "text-blue"; }
+                    else if (m.type === "tahsilat") { typeText = "Tahsilat"; badgeCls = "badge-tahsilat"; effText = "-" + formatTL(a) + " ödendi"; effCls = "text-green"; }
+                    var prodBadge = m.type !== "tahsilat" ? '<span class="badge badge-prod">' + escapeHtml(getProductName(pid)) + '</span>' : '';
+                    var row = document.createElement("div"); row.className = "mov-item " + m.type;
+                    row.innerHTML = '<div><div class="mov-top"><span class="badge ' + badgeCls + '">' + typeText + '</span>' + prodBadge + '<strong>' + formatDateTR(m.date) + '</strong></div><div class="mov-note">' + escapeHtml(buildAutoNote(shop.name, m.type, pid, a)) + '</div>' + (m.customNote ? '<div class="mov-custom">Açıklama: ' + escapeHtml(m.customNote) + '</div>' : '') + '</div>' +
+                        '<div class="mov-right"><span class="mov-effect ' + effCls + '">' + effText + '</span>' + (isAdmin ? '<button type="button" class="btn-outline btn-sm" data-edit-mov="' + m.id + '">Düzenle</button><button type="button" class="btn-danger btn-sm" data-del-mov="' + m.id + '">Sil</button>' : '') + '</div>';
+                    movList.appendChild(row);
+                });
+                movList.querySelectorAll("[data-edit-mov]").forEach(function (b) { b.onclick = function () { openEditMovModal(b.getAttribute("data-edit-mov")); }; });
+                movList.querySelectorAll("[data-del-mov]").forEach(function (b) { b.onclick = function () { confirmDeleteMov(b.getAttribute("data-del-mov")); }; });
+            }
 
-                var db = list.querySelectorAll("[data-del-prod]");
-                for (var j = 0; j < db.length; j++) {
-                    (function (b) {
-                        b.onclick = function () {
-                            if (state.products.length <= 1) {
-                                showToast("En az 1 ürün kalmalıdır.", false);
-                                return;
-                            }
-                            var pid = b.getAttribute("data-del-prod");
-                            var p = getProductById(pid);
-                            askConfirm("Ürünü Sil", (p ? p.name : "Ürün") + " silinecek (Geri Al ile kurtarabilirsiniz).", function () {
-                                pushUndo();
-                                state.products = state.products.filter(function (x) { return x.id !== pid; });
-                                saveState();
-                                renderProductsModal();
-                                render();
-                                showToast("Ürün silindi.", true);
-                            });
-                        };
-                    })(db[j]);
-                }
+            function renderProductsModal() {
+                var list = document.getElementById("prodMgrList"); list.innerHTML = "";
+                state.products.forEach(function (p) {
+                    var row = document.createElement("div"); row.className = "prod-mgr-row";
+                    row.innerHTML = '<div><strong>' + escapeHtml(p.name) + '</strong> <span style="color:var(--muted); font-size:12px;">• Varsayılan: ' + formatTL(p.defaultPrice) + '</span></div><div style="display:flex; gap:6px;"><button type="button" class="btn-outline btn-sm" data-edit-prod="' + p.id + '">Düzenle</button><button type="button" class="btn-danger btn-sm" data-del-prod="' + p.id + '">Sil</button></div>';
+                    list.appendChild(row);
+                });
+                list.querySelectorAll("[data-edit-prod]").forEach(function (b) {
+                    b.onclick = function () {
+                        var p = getProductById(b.getAttribute("data-edit-prod")); if (!p) return;
+                        document.getElementById("editProdId").value = p.id; document.getElementById("prodNameInput").value = p.name; document.getElementById("prodPriceInput").value = p.defaultPrice;
+                        document.getElementById("prodFormTitle").textContent = "Ürünü Düzenle: " + p.name; document.getElementById("prodSaveBtn").textContent = "Güncelle"; document.getElementById("prodCancelEditBtn").classList.remove("hidden");
+                    };
+                });
+                list.querySelectorAll("[data-del-prod]").forEach(function (b) {
+                    b.onclick = function () {
+                        if (state.products.length <= 1) { showToast("En az 1 ürün kalmalıdır.", false); return; }
+                        var pid = b.getAttribute("data-del-prod"), p = getProductById(pid);
+                        askConfirm("Ürünü Sil", (p ? p.name : "Ürün") + " silinecek.", function () {
+                            pushUndo(); state.products = state.products.filter(function (x) { return x.id !== pid; }); saveState(); renderProductsModal(); render(); showToast("Ürün silindi.", true);
+                        });
+                    };
+                });
             }
 
             function resetProductForm() {
-                document.getElementById("editProdId").value = "";
-                document.getElementById("prodNameInput").value = "";
-                document.getElementById("prodPriceInput").value = "";
-                document.getElementById("prodFormTitle").textContent = "Yeni Ürün Ekle";
-                document.getElementById("prodSaveBtn").textContent = "Ürünü Ekle";
-                document.getElementById("prodCancelEditBtn").classList.add("hidden");
+                document.getElementById("editProdId").value = ""; document.getElementById("prodNameInput").value = ""; document.getElementById("prodPriceInput").value = "";
+                document.getElementById("prodFormTitle").textContent = "Yeni Ürün Ekle"; document.getElementById("prodSaveBtn").textContent = "Ürünü Ekle"; document.getElementById("prodCancelEditBtn").classList.add("hidden");
             }
 
-            // Müşteri İçi Özel Fiyatlar Paneli
-            function resetCustomPriceForm() {
-                editingCustomPriceProdId = null;
-                document.getElementById("cpPriceInput").value = "";
-                document.getElementById("cpSaveBtn").textContent = "Özel Fiyat Ekle";
-                document.getElementById("cpCancelBtn").classList.add("hidden");
-            }
+            function resetCustomPriceForm() { editingCustomPriceProdId = null; document.getElementById("cpPriceInput").value = ""; document.getElementById("cpSaveBtn").textContent = "Özel Fiyat Ekle"; document.getElementById("cpCancelBtn").classList.add("hidden"); }
 
             function renderCustomPricesPanel(shop) {
-                var select = document.getElementById("cpProductSelect");
-                var currentVal = editingCustomPriceProdId || select.value;
-                populateProductSelect(select, currentVal);
-
-                var list = document.getElementById("customPricesList");
-                list.innerHTML = "";
-                var entries = shop.prices ? Object.keys(shop.prices).filter(function (pid) {
-                    return shop.prices[pid] !== undefined && shop.prices[pid] !== null && shop.prices[pid] !== "";
-                }) : [];
-
-                if (entries.length === 0) {
-                    list.innerHTML = '<div class="empty-state" style="padding:12px;">Bu müşteri için özel fiyat tanımlı değil. Tüm ürünler varsayılan fiyatla hesaplanıyor.</div>';
-                    return;
-                }
-
+                var select = document.getElementById("cpProductSelect"); populateProductSelect(select, editingCustomPriceProdId || select.value);
+                var list = document.getElementById("customPricesList"); list.innerHTML = "";
+                var entries = shop.prices ? Object.keys(shop.prices).filter(function (pid) { return shop.prices[pid] !== undefined && shop.prices[pid] !== null && shop.prices[pid] !== ""; }) : [];
+                if (entries.length === 0) { list.innerHTML = '<div class="empty-state" style="padding:12px;">Özel fiyat tanımlı değil.</div>'; return; }
                 entries.forEach(function (pid) {
-                    var prod = getProductById(pid);
-                    var pName = prod ? prod.name : pid;
-                    var defPrice = prod ? prod.defaultPrice : 0;
-                    var customVal = shop.prices[pid];
-
-                    var row = document.createElement("div");
-                    row.className = "custom-price-row";
-                    row.innerHTML =
-                        '<div><strong>' + escapeHtml(pName) + '</strong> ' +
-                        '<span class="badge badge-prod" style="margin-left:4px;">' + formatTL(customVal) + '</span> ' +
-                        '<span style="font-size:11px; color:var(--muted);">(Varsayılan: ' + formatTL(defPrice) + ')</span></div>' +
-                        '<div style="display:flex; gap:6px;">' +
-                            '<button type="button" class="btn-outline btn-sm" data-edit-cp="' + pid + '">Düzenle</button>' +
-                            '<button type="button" class="btn-danger btn-sm" data-del-cp="' + pid + '">Sil</button>' +
-                        '</div>';
+                    var prod = getProductById(pid), row = document.createElement("div"); row.className = "custom-price-row";
+                    row.innerHTML = '<div><strong>' + escapeHtml(prod ? prod.name : pid) + '</strong> <span class="badge badge-prod">' + formatTL(shop.prices[pid]) + '</span></div><div style="display:flex; gap:6px;"><button type="button" class="btn-outline btn-sm" data-edit-cp="' + pid + '">Düzenle</button><button type="button" class="btn-danger btn-sm" data-del-cp="' + pid + '">Sil</button></div>';
                     list.appendChild(row);
                 });
-
-                var eb = list.querySelectorAll("[data-edit-cp]");
-                for (var i = 0; i < eb.length; i++) {
-                    (function (b) {
-                        b.onclick = function () {
-                            var pid = b.getAttribute("data-edit-cp");
-                            editingCustomPriceProdId = pid;
-                            document.getElementById("cpProductSelect").value = pid;
-                            document.getElementById("cpPriceInput").value = shop.prices[pid];
-                            document.getElementById("cpSaveBtn").textContent = "Güncelle";
-                            document.getElementById("cpCancelBtn").classList.remove("hidden");
-                            document.getElementById("cpPriceInput").focus();
-                        };
-                    })(eb[i]);
-                }
-
-                var db = list.querySelectorAll("[data-del-cp]");
-                for (var j = 0; j < db.length; j++) {
-                    (function (b) {
-                        b.onclick = function () {
-                            var pid = b.getAttribute("data-del-cp");
-                            var prod = getProductById(pid);
-                            var pName = prod ? prod.name : pid;
-                            askConfirm(
-                                "Özel Fiyatı Sil",
-                                shop.name + " için " + pName + " özel fiyatı kaldırılacak ve varsayılan fiyata (" + formatTL(prod ? prod.defaultPrice : 0) + ") dönülecek.",
-                                function () {
-                                    pushUndo();
-                                    if (shop.prices) delete shop.prices[pid];
-                                    if (editingCustomPriceProdId === pid) resetCustomPriceForm();
-                                    saveState();
-                                    render();
-                                    showToast(pName + " özel fiyatı silindi.", true);
-                                }
-                            );
-                        };
-                    })(db[j]);
-                }
+                list.querySelectorAll("[data-edit-cp]").forEach(function (b) { b.onclick = function () { var pid = b.getAttribute("data-edit-cp"); editingCustomPriceProdId = pid; document.getElementById("cpProductSelect").value = pid; document.getElementById("cpPriceInput").value = shop.prices[pid]; document.getElementById("cpSaveBtn").textContent = "Güncelle"; document.getElementById("cpCancelBtn").classList.remove("hidden"); }; });
+                list.querySelectorAll("[data-del-cp]").forEach(function (b) { b.onclick = function () { var pid = b.getAttribute("data-del-cp"); askConfirm("Özel Fiyatı Sil", "Özel fiyat kaldırılacak.", function () { pushUndo(); if (shop.prices) delete shop.prices[pid]; resetCustomPriceForm(); saveState(); render(); showToast("Özel fiyat silindi.", true); }); }; });
             }
 
-            // Müşteri Ekle / Düzenle Modalı
             function openShopModal(shopId) {
                 var s = shopId ? getShopById(shopId) : null;
                 document.getElementById("shopModalTitle").textContent = s ? "Müşteri & Fiyat Düzenle" : "Yeni Müşteri Ekle";
-                document.getElementById("editShopId").value = s ? s.id : "";
-                document.getElementById("shopNameInput").value = s ? s.name : "";
-
-                var list = document.getElementById("shopPricesList");
-                list.innerHTML = "";
+                document.getElementById("editShopId").value = s ? s.id : ""; document.getElementById("shopNameInput").value = s ? s.name : "";
+                var list = document.getElementById("shopPricesList"); list.innerHTML = "";
                 state.products.forEach(function (p) {
                     var val = (s && s.prices && s.prices[p.id] !== undefined) ? s.prices[p.id] : "";
-                    var row = document.createElement("div");
-                    row.className = "price-override-row";
-                    row.innerHTML =
-                        '<span>' + escapeHtml(p.name) + ' <small style="color:var(--muted); font-weight:500;">(Varsayılan: ' + formatTL(p.defaultPrice) + ')</small></span>' +
-                        '<input type="number" min="0.1" step="0.01" data-price-prod="' + p.id + '" value="' + val + '" placeholder="' + p.defaultPrice + '">';
+                    var row = document.createElement("div"); row.className = "price-override-row";
+                    row.innerHTML = '<span>' + escapeHtml(p.name) + '</span><input type="number" min="0.1" step="0.01" data-price-prod="' + p.id + '" value="' + val + '" placeholder="' + p.defaultPrice + '">';
                     list.appendChild(row);
                 });
                 openModal("shopModal");
             }
 
-            function openEditShopModal(shopId) { openShopModal(shopId); }
-
             function openEditMovModal(movId) {
-                var m = null;
-                for (var i = 0; i < state.movements.length; i++) {
-                    if (state.movements[i].id === movId) { m = state.movements[i]; break; }
-                }
-                if (!m) return;
-                document.getElementById("editMovId").value = m.id;
-                document.getElementById("editMovDate").value = m.date || activeDate;
-                document.getElementById("editMovType").value = m.type;
+                var m = state.movements.find(function (x) { return x.id === movId; }); if (!m) return;
+                document.getElementById("editMovId").value = m.id; document.getElementById("editMovDate").value = m.date || activeDate; document.getElementById("editMovType").value = m.type;
                 populateProductSelect(document.getElementById("editMovProduct"), m.productId);
                 document.getElementById("editMovProdWrap").classList.toggle("hidden", m.type === "tahsilat");
-                document.getElementById("editMovAmount").value = m.amount;
-                document.getElementById("editMovCustomNote").value = m.customNote || "";
+                document.getElementById("editMovAmount").value = m.amount; document.getElementById("editMovCustomNote").value = m.customNote || "";
                 document.getElementById("editMovAmountLabel").textContent = m.type === "tahsilat" ? "Tahsilat Tutarı (₺)" : "Adet";
                 openModal("editMovModal");
             }
 
-            function confirmDeleteMov(movId) {
-                askConfirm("Hareketi Sil", "Bu hareket kaydı silinecek ve bakiyeler güncellenecek.", function () {
-                    pushUndo();
-                    state.movements = state.movements.filter(function (m) { return m.id !== movId; });
-                    saveState();
-                    render();
-                    showToast("Hareket silindi.", true);
-                });
-            }
+            function confirmDeleteMov(movId) { askConfirm("Hareketi Sil", "Bu hareket kaydı silinecek.", function () { pushUndo(); state.movements = state.movements.filter(function (m) { return m.id !== movId; }); saveState(); render(); showToast("Hareket silindi.", true); }); }
+            function confirmDeleteShop(shopId) { var s = getShopById(shopId); if (!s) return; askConfirm("Müşteriyi Sil: " + s.name, "Müşteri ve hareketleri silinecek.", function () { pushUndo(); state.shops = state.shops.filter(function (x) { return x.id !== shopId; }); state.movements = state.movements.filter(function (m) { return m.shopId !== shopId; }); saveState(); if (selectedShopId === shopId) goHome(); else render(); showToast(s.name + " silindi.", true); }); }
 
-            function confirmDeleteShop(shopId) {
-                var s = getShopById(shopId);
-                if (!s) return;
-                askConfirm(
-                    "Müşteriyi Sil: " + s.name,
-                    "Bu müşteri, tüm hareket kayıtları ve özel fiyatları silinecek. İstediğinizde 'Geri Al' ile geri getirebilirsiniz.",
-                    function () {
-                        pushUndo();
-                        state.shops = state.shops.filter(function (x) { return x.id !== shopId; });
-                        state.movements = state.movements.filter(function (m) { return m.shopId !== shopId; });
-                        saveState();
-                        if (selectedShopId === shopId) goHome();
-                        else render();
-                        showToast(s.name + " silindi.", true);
-                    }
-                );
-            }
-
-            // Olay Dinleyicileri
             document.getElementById("brandHome").onclick = goHome;
             document.getElementById("backBtn").onclick = goHome;
             document.getElementById("searchInput").oninput = render;
             document.getElementById("undoBtn").onclick = performUndo;
             document.getElementById("toastUndoBtn").onclick = performUndo;
-
             document.getElementById("activeDateInput").onchange = function () { setActiveDate(this.value); };
             document.getElementById("prevDayBtn").onclick = function () { setActiveDate(shiftDate(activeDate, -1)); };
             document.getElementById("nextDayBtn").onclick = function () { setActiveDate(shiftDate(activeDate, 1)); };
-            document.getElementById("todayBtn").onclick = function () { setActiveDate("2026-12-22"); };
-
-            document.getElementById("debtOnlyBtn").onclick = function () {
-                showDebtOnly = !showDebtOnly;
-                this.classList.toggle("btn-filter-active", showDebtOnly);
-                render();
-            };
-
+            document.getElementById("todayBtn").onclick = function () { setActiveDate(todayISO()); };
+            document.getElementById("debtOnlyBtn").onclick = function () { showDebtOnly = !showDebtOnly; this.classList.toggle("btn-filter-active", showDebtOnly); render(); };
             document.getElementById("breakDayBtn").onclick = function () { breakdownMode = "day"; renderDetail(); };
             document.getElementById("breakAllBtn").onclick = function () { breakdownMode = "all"; renderDetail(); };
-
-            document.getElementById("loginBtn").onclick = function () {
-                document.getElementById("loginError").classList.add("hidden");
-                document.getElementById("loginUser").value = "";
-                document.getElementById("loginPass").value = "";
-                openModal("loginModal");
-            };
-
+            document.getElementById("loginBtn").onclick = function () { document.getElementById("loginError").classList.add("hidden"); document.getElementById("loginUser").value = ""; document.getElementById("loginPass").value = ""; openModal("loginModal"); };
             document.getElementById("addShopBtn").onclick = function () { openShopModal(null); };
-            document.getElementById("editShopDetailBtn").onclick = function () { if (selectedShopId) openEditShopModal(selectedShopId); };
+            document.getElementById("editShopDetailBtn").onclick = function () { if (selectedShopId) openShopModal(selectedShopId); };
             document.getElementById("deleteShopDetailBtn").onclick = function () { if (selectedShopId) confirmDeleteShop(selectedShopId); };
-
-            document.getElementById("toggleCustomPricesBtn").onclick = function () {
-                showCustomPricesPanel = !showCustomPricesPanel;
-                resetCustomPriceForm();
-                renderDetail();
-            };
-            document.getElementById("closeCustomPricesBtn").onclick = function () {
-                showCustomPricesPanel = false;
-                resetCustomPriceForm();
-                renderDetail();
-            };
+            document.getElementById("toggleCustomPricesBtn").onclick = function () { showCustomPricesPanel = !showCustomPricesPanel; resetCustomPriceForm(); renderDetail(); };
+            document.getElementById("closeCustomPricesBtn").onclick = function () { showCustomPricesPanel = false; resetCustomPriceForm(); renderDetail(); };
             document.getElementById("cpCancelBtn").onclick = resetCustomPriceForm;
-
-            document.getElementById("customPriceForm").onsubmit = function (e) {
-                e.preventDefault();
-                if (!isAdmin) return;
-                var shop = getShopById(selectedShopId);
-                if (!shop) return;
-                var pid = document.getElementById("cpProductSelect").value;
-                var price = Number(document.getElementById("cpPriceInput").value);
-                if (!pid || !price || price <= 0) return;
-
-                pushUndo();
-                if (!shop.prices) shop.prices = {};
-                var isUpdate = shop.prices[pid] !== undefined;
-                shop.prices[pid] = price;
-                saveState();
-                resetCustomPriceForm();
-                render();
-                showToast(getProductName(pid) + " özel fiyatı " + (isUpdate ? "güncellendi." : "eklendi."), true);
-            };
-
-            document.getElementById("productsBtn").onclick = function () {
-                resetProductForm();
-                renderProductsModal();
-                openModal("productsModal");
-            };
+            document.getElementById("customPriceForm").onsubmit = function (e) { e.preventDefault(); if (!isAdmin) return; var shop = getShopById(selectedShopId); if (!shop) return; var pid = document.getElementById("cpProductSelect").value, price = Number(document.getElementById("cpPriceInput").value); if (!pid || !price || price <= 0) return; pushUndo(); if (!shop.prices) shop.prices = {}; shop.prices[pid] = price; saveState(); resetCustomPriceForm(); render(); showToast("Özel fiyat kaydedildi.", true); };
+            document.getElementById("productsBtn").onclick = function () { resetProductForm(); renderProductsModal(); openModal("productsModal"); };
             document.getElementById("prodCancelEditBtn").onclick = resetProductForm;
-
-            document.getElementById("productForm").onsubmit = function (e) {
-                e.preventDefault();
-                if (!isAdmin) return;
-                var id = document.getElementById("editProdId").value;
-                var name = document.getElementById("prodNameInput").value.trim();
-                var price = Number(document.getElementById("prodPriceInput").value) || 0;
-                if (!name || price <= 0) return;
-
-                pushUndo();
-                if (id) {
-                    var p = getProductById(id);
-                    if (p) { p.name = name; p.defaultPrice = price; }
-                    showToast("Ürün güncellendi.", true);
-                } else {
-                    state.products.push({ id: "p-" + Date.now(), name: name, defaultPrice: price });
-                    showToast("Yeni ürün eklendi.", true);
-                }
-                saveState();
-                resetProductForm();
-                renderProductsModal();
-                render();
-            };
-
-            document.getElementById("resetAllBtn").onclick = function () {
-                askConfirm("Tüm İstatistikleri Sıfırla", "Müşteriler, ürünler ve fiyatlar korunur; sadece tüm hareketler sıfırlanır.", function () {
-                    pushUndo();
-                    state.movements = [];
-                    saveState();
-                    render();
-                    showToast("Tüm istatistikler sıfırlandı.", true);
-                });
-            };
-
-            document.getElementById("resetShopBtn").onclick = function () {
-                var s = getShopById(selectedShopId);
-                if (!s) return;
-                askConfirm(s.name + " Sıfırla", "Bu müşterinin sadece hareket kayıtları sıfırlanır.", function () {
-                    pushUndo();
-                    state.movements = state.movements.filter(function (m) { return m.shopId !== s.id; });
-                    saveState();
-                    render();
-                    showToast(s.name + " sıfırlandı.", true);
-                });
-            };
-
-            document.getElementById("loginForm").onsubmit = function (e) {
-                e.preventDefault();
-                var u = normalize(document.getElementById("loginUser").value);
-                var p = (document.getElementById("loginPass").value || "").trim().toLocaleLowerCase("tr-TR");
-                if (u === normalize(state.admin.username) && p === state.admin.password.toLocaleLowerCase("tr-TR")) {
-                    isAdmin = true;
-                    closeModal("loginModal");
-                    updateAuthUI();
-                    showToast("Yönetici girişi başarılı!", false);
-                } else {
-                    document.getElementById("loginError").classList.remove("hidden");
-                }
-            };
-
-            document.getElementById("logoutBtn").onclick = function () {
-                isAdmin = false;
-                updateAuthUI();
-                showToast("Çıkış yapıldı.", false);
-            };
-
-            // Müşteri Formu
-            document.getElementById("shopForm").onsubmit = function (e) {
-                e.preventDefault();
-                if (!isAdmin) return;
-                var id = document.getElementById("editShopId").value;
-                var name = document.getElementById("shopNameInput").value.trim();
-                if (!name) return;
-
-                var prices = {};
-                var inputs = document.querySelectorAll("[data-price-prod]");
-                for (var i = 0; i < inputs.length; i++) {
-                    var val = inputs[i].value.trim();
-                    if (val !== "" && Number(val) > 0) {
-                        prices[inputs[i].getAttribute("data-price-prod")] = Number(val);
-                    }
-                }
-
-                pushUndo();
-                if (id) {
-                    var s = getShopById(id);
-                    if (s) { s.name = name; s.prices = prices; showToast("Müşteri güncellendi.", true); }
-                } else {
-                    state.shops.push({ id: "s-" + Date.now(), name: name, prices: prices });
-                    showToast("Yeni müşteri eklendi.", true);
-                }
-                saveState();
-                closeModal("shopModal");
-                render();
-            };
-
-            // Hareket Ekleme
+            document.getElementById("productForm").onsubmit = function (e) { e.preventDefault(); if (!isAdmin) return; var id = document.getElementById("editProdId").value, name = document.getElementById("prodNameInput").value.trim(), price = Number(document.getElementById("prodPriceInput").value) || 0; if (!name || price <= 0) return; pushUndo(); if (id) { var p = getProductById(id); if (p) { p.name = name; p.defaultPrice = price; } } else state.products.push({ id: "p-" + Date.now(), name: name, defaultPrice: price }); saveState(); resetProductForm(); renderProductsModal(); render(); showToast("Ürün kaydedildi.", true); };
+            document.getElementById("resetAllBtn").onclick = function () { askConfirm("Tüm İstatistikleri Sıfırla", "Tüm hareketler sıfırlanır.", function () { pushUndo(); state.movements = []; saveState(); render(); showToast("Sıfırlandı.", true); }); };
+            document.getElementById("resetShopBtn").onclick = function () { var s = getShopById(selectedShopId); if (!s) return; askConfirm(s.name + " Sıfırla", "Hareketleri sıfırlanır.", function () { pushUndo(); state.movements = state.movements.filter(function (m) { return m.shopId !== s.id; }); saveState(); render(); showToast("Sıfırlandı.", true); }); };
+            document.getElementById("loginForm").onsubmit = function (e) { e.preventDefault(); var u = normalize(document.getElementById("loginUser").value), p = (document.getElementById("loginPass").value || "").trim().toLocaleLowerCase("tr-TR"); if (u === normalize(state.admin.username) && p === state.admin.password.toLocaleLowerCase("tr-TR")) { isAdmin = true; closeModal("loginModal"); updateAuthUI(); showToast("Giriş başarılı!", false); } else document.getElementById("loginError").classList.remove("hidden"); };
+            document.getElementById("logoutBtn").onclick = function () { isAdmin = false; updateAuthUI(); showToast("Çıkış yapıldı.", false); };
+            document.getElementById("shopForm").onsubmit = function (e) { e.preventDefault(); if (!isAdmin) return; var id = document.getElementById("editShopId").value, name = document.getElementById("shopNameInput").value.trim(); if (!name) return; var prices = {}; document.querySelectorAll("[data-price-prod]").forEach(function (inp) { var val = inp.value.trim(); if (val !== "" && Number(val) > 0) prices[inp.getAttribute("data-price-prod")] = Number(val); }); pushUndo(); if (id) { var s = getShopById(id); if (s) { s.name = name; s.prices = prices; } } else state.shops.push({ id: "s-" + Date.now(), name: name, prices: prices }); saveState(); closeModal("shopModal"); render(); showToast("Müşteri kaydedildi.", true); };
             document.getElementById("movType").onchange = updateAutoNotePreview;
             document.getElementById("movProduct").onchange = updateAutoNotePreview;
             document.getElementById("movAmount").oninput = updateAutoNotePreview;
-
-            document.getElementById("movForm").onsubmit = function (e) {
-                e.preventDefault();
-                if (!isAdmin) return;
-                var shop = getShopById(selectedShopId);
-                if (!shop) return;
-                var date = document.getElementById("movDate").value || activeDate;
-                var type = document.getElementById("movType").value;
-                var pid = type === "tahsilat" ? null : document.getElementById("movProduct").value;
-                var amount = Number(document.getElementById("movAmount").value) || 0;
-                var customNote = document.getElementById("movCustomNote").value.trim();
-                if (amount <= 0) return;
-
-                pushUndo();
-                state.movements.push({
-                    id: "m-" + Date.now(),
-                    shopId: shop.id,
-                    productId: pid,
-                    date: date,
-                    type: type,
-                    amount: amount,
-                    customNote: customNote,
-                    createdAt: Date.now()
-                });
-                saveState();
-                document.getElementById("movAmount").value = "";
-                document.getElementById("movCustomNote").value = "";
-                render();
-                showToast("İşlem kaydedildi.", true);
-            };
-
-            // Hareket Düzenleme
-            document.getElementById("editMovType").onchange = function () {
-                var isTah = this.value === "tahsilat";
-                document.getElementById("editMovProdWrap").classList.toggle("hidden", isTah);
-                document.getElementById("editMovAmountLabel").textContent = isTah ? "Tahsilat Tutarı (₺)" : "Adet";
-            };
-
-            document.getElementById("editMovForm").onsubmit = function (e) {
-                e.preventDefault();
-                if (!isAdmin) return;
-                var movId = document.getElementById("editMovId").value;
-                var m = null;
-                for (var i = 0; i < state.movements.length; i++) {
-                    if (state.movements[i].id === movId) { m = state.movements[i]; break; }
-                }
-                if (!m) return;
-                var newType = document.getElementById("editMovType").value;
-                var newAmt = Number(document.getElementById("editMovAmount").value) || 0;
-                if (newAmt <= 0) return;
-
-                pushUndo();
-                m.date = document.getElementById("editMovDate").value || activeDate;
-                m.type = newType;
-                m.productId = newType === "tahsilat" ? null : document.getElementById("editMovProduct").value;
-                m.amount = newAmt;
-                m.customNote = document.getElementById("editMovCustomNote").value.trim();
-                saveState();
-                closeModal("editMovModal");
-                render();
-                showToast("Hareket güncellendi.", true);
-            };
-
-            // Modal Kapatma
-            var closeBtns = document.querySelectorAll("[data-close]");
-            for (var c = 0; c < closeBtns.length; c++) {
-                (function (btn) { btn.onclick = function () { closeModal(btn.getAttribute("data-close")); }; })(closeBtns[c]);
-            }
-
-            // Onay Modalı
+            document.getElementById("movForm").onsubmit = function (e) { e.preventDefault(); if (!isAdmin) return; var shop = getShopById(selectedShopId); if (!shop) return; var date = document.getElementById("movDate").value || activeDate, type = document.getElementById("movType").value, pid = type === "tahsilat" ? null : document.getElementById("movProduct").value, amount = Number(document.getElementById("movAmount").value) || 0, customNote = document.getElementById("movCustomNote").value.trim(); if (amount <= 0) return; pushUndo(); state.movements.push({ id: "m-" + Date.now(), shopId: shop.id, productId: pid, date: date, type: type, amount: amount, customNote: customNote, createdAt: Date.now() }); saveState(); document.getElementById("movAmount").value = ""; document.getElementById("movCustomNote").value = ""; render(); showToast("İşlem kaydedildi.", true); };
+            document.getElementById("editMovType").onchange = function () { var isTah = this.value === "tahsilat"; document.getElementById("editMovProdWrap").classList.toggle("hidden", isTah); document.getElementById("editMovAmountLabel").textContent = isTah ? "Tahsilat Tutarı (₺)" : "Adet"; };
+            document.getElementById("editMovForm").onsubmit = function (e) { e.preventDefault(); if (!isAdmin) return; var movId = document.getElementById("editMovId").value, m = state.movements.find(function (x) { return x.id === movId; }); if (!m) return; var newType = document.getElementById("editMovType").value, newAmt = Number(document.getElementById("editMovAmount").value) || 0; if (newAmt <= 0) return; pushUndo(); m.date = document.getElementById("editMovDate").value || activeDate; m.type = newType; m.productId = newType === "tahsilat" ? null : document.getElementById("editMovProduct").value; m.amount = newAmt; m.customNote = document.getElementById("editMovCustomNote").value.trim(); saveState(); closeModal("editMovModal"); render(); showToast("Hareket güncellendi.", true); };
+            document.querySelectorAll("[data-close]").forEach(function (btn) { btn.onclick = function () { closeModal(btn.getAttribute("data-close")); }; });
             document.getElementById("confirmCancelBtn").onclick = function () { pendingConfirmFn = null; closeModal("confirmModal"); };
-            document.getElementById("confirmOkBtn").onclick = function () {
-                var fn = pendingConfirmFn; pendingConfirmFn = null; closeModal("confirmModal");
-                if (typeof fn === "function") fn();
-            };
+            document.getElementById("confirmOkBtn").onclick = function () { var fn = pendingConfirmFn; pendingConfirmFn = null; closeModal("confirmModal"); if (typeof fn === "function") fn(); };
 
-            // Uygulamayı Başlat
-            setActiveDate("2026-12-22");
+            setActiveDate(todayISO());
             updateAuthUI();
         })();
     </script>
+
+    <!-- TEK VE TEMİZ SUPABASE SENKRON BLOĞU -->
     <script>
-(() => {
-  const SB_URL = "https://gvjigpwvvgigpottessr.supabase.co";
-  const SB_KEY = "sb_publishable_ez32Iab1j-QKOBAjkZJJ-g_EOmurgTm";
-  const SB_ROW_ID = "default";
+    (() => {
+      const SB_URL = "https://gvjigpwvvgigpottessr.supabase.co";
+      const SB_KEY = "sb_publishable_ez32Iab1j-QKOBAjkZJJ-g_EOmurgTm";
+      const SB_ROW_ID = "default";
+      const STATE_KEY = "firin_ankara_state_v4";
 
-  let pushTimer = null;
-  let lastCloudStamp = "";
-  let applyingCloud = false;
-  let detectedKey = null;
+      let pushTimer = null;
+      let lastStamp = "";
+      let applyingCloud = false;
+      let isPushing = false;
 
-  const origSetItem = localStorage.setItem.bind(localStorage);
+      const origSetItem = localStorage.setItem.bind(localStorage);
 
-  function isAppStateValue(val) {
-    if (!val || val.length < 20 || val[0] !== "{") return false;
-    try {
-      const obj = JSON.parse(val);
-      return Boolean(obj && (obj.customers || obj.markets || obj.transactions || obj.products || obj.undoStack));
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function resolveStateKey(candidateKey) {
-    if (detectedKey) return detectedKey;
-    if (candidateKey && isAppStateValue(localStorage.getItem(candidateKey))) {
-      detectedKey = candidateKey;
-      return detectedKey;
-    }
-    for (const k of Object.keys(localStorage)) {
-      if (isAppStateValue(localStorage.getItem(k))) {
-        detectedKey = k;
-        return detectedKey;
+      async function pullCloud() {
+        const r = await fetch(
+          `${SB_URL}/rest/v1/firin_state?id=eq.${encodeURIComponent(SB_ROW_ID)}&select=payload,updated_at`,
+          { headers: { apikey: SB_KEY } }
+        );
+        if (!r.ok) return null;
+        const rows = await r.json();
+        return rows && rows[0] ? rows[0] : null;
       }
-    }
-    return candidateKey || "firin_ankara_v1";
-  }
 
-  async function pullCloud() {
-    const r = await fetch(
-      `${SB_URL}/rest/v1/firin_state?id=eq.${encodeURIComponent(SB_ROW_ID)}&select=payload,updated_at`,
-      {
-        headers: {
-          apikey: SB_KEY,
-          Authorization: `Bearer ${SB_KEY}`
-        }
-      }
-    );
-    if (!r.ok) return null;
-    const rows = await r.json();
-    return rows && rows[0] ? rows[0] : null;
-  }
-
-  async function pushCloud(payloadObj) {
-    await fetch(`${SB_URL}/rest/v1/firin_state?on_conflict=id`, {
-      method: "POST",
-      headers: {
-        apikey: SB_KEY,
-        Authorization: `Bearer ${SB_KEY}`,
-        "Content-Type": "application/json",
-        Prefer: "resolution=merge-duplicates,return=minimal"
-      },
-      body: JSON.stringify([
-        {
-          id: SB_ROW_ID,
-          payload: payloadObj,
-          updated_at: new Date().toISOString()
-        }
-      ])
-    });
-  }
-
-  localStorage.setItem = function(key, value) {
-    origSetItem(key, value);
-    if (applyingCloud) return;
-    if (!isAppStateValue(value)) return;
-
-    const stateKey = resolveStateKey(key);
-    if (key !== stateKey) return;
-
-    clearTimeout(pushTimer);
-    pushTimer = setTimeout(async () => {
-      try {
-        await pushCloud(JSON.parse(value));
-      } catch (_) {}
-    }, 500);
-  };
-
-  async function initialSync() {
-    try {
-      const row = await pullCloud();
-      const cloudPayload = row && row.payload;
-      const hasCloudData = cloudPayload && typeof cloudPayload === "object" && Object.keys(cloudPayload).length > 0;
-      const localKey = resolveStateKey(null);
-      const localVal = localStorage.getItem(localKey);
-
-      if (hasCloudData) {
-        const cloudJson = JSON.stringify(cloudPayload);
-        lastCloudStamp = row.updated_at || "";
-        if (cloudJson !== localVal) {
-          applyingCloud = true;
-          origSetItem(localKey, cloudJson);
-          applyingCloud = false;
-          if (!sessionStorage.getItem("firin_cloud_reloaded")) {
-            sessionStorage.setItem("firin_cloud_reloaded", "1");
-            location.reload();
+      async function pushCloud(payloadObj) {
+        isPushing = true;
+        try {
+          const stamp = new Date().toISOString();
+          const r = await fetch(`${SB_URL}/rest/v1/firin_state?on_conflict=id`, {
+            method: "POST",
+            headers: {
+              apikey: SB_KEY,
+              "Content-Type": "application/json",
+              Prefer: "resolution=merge-duplicates,return=minimal"
+            },
+            body: JSON.stringify([{ id: SB_ROW_ID, payload: payloadObj, updated_at: stamp }])
+          });
+          if (!r.ok) {
+            window.__lastCloudErr = `${r.status} ${await r.text().catch(() => "")}`;
             return;
           }
+          window.__lastCloudErr = null;
+          lastStamp = stamp;
+        } catch (e) {
+          window.__lastCloudErr = String(e && e.message || e);
+        } finally {
+          setTimeout(() => { isPushing = false; }, 1200);
         }
-      } else if (localVal && isAppStateValue(localVal)) {
-        await pushCloud(JSON.parse(localVal));
       }
-      sessionStorage.removeItem("firin_cloud_reloaded");
-    } catch (_) {
-      applyingCloud = false;
-    }
-  }
 
-  async function checkUpdates() {
-    try {
-      const row = await pullCloud();
-      if (!row || !row.updated_at || row.updated_at === lastCloudStamp) return;
-      if (!row.payload || !Object.keys(row.payload).length) return;
+      localStorage.setItem = function (key, value) {
+        origSetItem(key, value);
+        if (applyingCloud || key !== STATE_KEY) return;
+        clearTimeout(pushTimer);
+        pushTimer = setTimeout(async () => {
+          try {
+            await pushCloud(JSON.parse(value));
+          } catch (_) {}
+        }, 400);
+      };
 
-      const localKey = resolveStateKey(null);
-      const cloudJson = JSON.stringify(row.payload);
-      if (cloudJson !== localStorage.getItem(localKey)) {
-        lastCloudStamp = row.updated_at;
-        applyingCloud = true;
-        origSetItem(localKey, cloudJson);
-        applyingCloud = false;
-        location.reload();
-      }
-    } catch (_) {
-      applyingCloud = false;
-    }
-  }
-
-  window.FirinCloud = { pullCloud, pushCloud, initialSync, checkUpdates };
-
-  initialSync();
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) checkUpdates();
-  });
-  setInterval(checkUpdates, 20000);
-})();
-<script>
-(() => {
-  const SB_URL = "https://gvjigpwvvgigpottessr.supabase.co";
-  const SB_KEY = "sb_publishable_ez32Iab1j-QKOBAjkZJJ-g_EOmurgTm";
-  const SB_ROW_ID = "default";
-
-  let pushTimer = null;
-  let lastCloudStamp = "";
-  let applyingCloud = false;
-  let detectedKey = null;
-  let isPushing = false;
-
-  const origSetItem = localStorage.setItem.bind(localStorage);
-
-  function isAppStateValue(val) {
-    if (!val || val.length < 20 || val[0] !== "{") return false;
-    try {
-      const obj = JSON.parse(val);
-      return Boolean(obj && (obj.customers || obj.markets || obj.transactions || obj.products || obj.undoStack));
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function resolveStateKey(candidateKey) {
-    if (detectedKey) return detectedKey;
-    if (candidateKey && isAppStateValue(localStorage.getItem(candidateKey))) {
-      detectedKey = candidateKey;
-      return detectedKey;
-    }
-    for (const k of Object.keys(localStorage)) {
-      if (isAppStateValue(localStorage.getItem(k))) {
-        detectedKey = k;
-        return detectedKey;
-      }
-    }
-    return candidateKey || "firin_ankara_v1";
-  }
-
-  async function pullCloud() {
-    const r = await fetch(
-      `${SB_URL}/rest/v1/firin_state?id=eq.${encodeURIComponent(SB_ROW_ID)}&select=payload,updated_at`,
-      { headers: { apikey: SB_KEY } }
-    );
-    if (!r.ok) return null;
-    const rows = await r.json();
-    return rows && rows[0] ? rows[0] : null;
-  }
-
-  async function pushCloud(payloadObj) {
-    isPushing = true;
-    try {
-      const stamp = new Date().toISOString();
-      const r = await fetch(`${SB_URL}/rest/v1/firin_state?on_conflict=id`, {
-        method: "POST",
-        headers: {
-          apikey: SB_KEY,
-          "Content-Type": "application/json",
-          Prefer: "resolution=merge-duplicates,return=minimal"
-        },
-        body: JSON.stringify([{ id: SB_ROW_ID, payload: payloadObj, updated_at: stamp }])
-      });
-      if (!r.ok) {
-        const errText = await r.text().catch(() => "");
-        window.__lastCloudErr = `${r.status} ${errText}`;
-        return;
-      }
-      window.__lastCloudErr = null;
-      lastCloudStamp = stamp;
-    } catch (e) {
-      window.__lastCloudErr = String(e && e.message || e);
-    } finally {
-      setTimeout(() => { isPushing = false; }, 1500);
-    }
-  }
-
-  localStorage.setItem = function(key, value) {
-    origSetItem(key, value);
-    if (applyingCloud) return;
-
-    const looksLikeState = isAppStateValue(value) || /firin|ankara|state/i.test(String(key));
-    if (!looksLikeState) return;
-
-    const stateKey = isAppStateValue(value) ? resolveStateKey(key) : key;
-    if (isAppStateValue(value) && key !== stateKey) return;
-
-    clearTimeout(pushTimer);
-    pushTimer = setTimeout(async () => {
-      try {
-        const parsed = JSON.parse(value);
-        if (parsed && typeof parsed === "object") {
-          await pushCloud(parsed);
-        }
-      } catch (_) {}
-    }, 500);
-  };
-
-  async function initialSync() {
-    try {
-      const row = await pullCloud();
-      const cloudPayload = row && row.payload;
-      const hasCloudData = cloudPayload && typeof cloudPayload === "object" && Object.keys(cloudPayload).length > 0;
-      const localKey = resolveStateKey(null);
-      const localVal = localStorage.getItem(localKey);
-
-      if (hasCloudData) {
-        const cloudJson = JSON.stringify(cloudPayload);
-        lastCloudStamp = row.updated_at || "";
-        if (cloudJson !== localVal) {
+      async function syncNow(allowReload) {
+        if (isPushing || pushTimer) return;
+        const row = await pullCloud();
+        if (!row || !row.payload || !Object.keys(row.payload).length) return;
+        const cloudJson = JSON.stringify(row.payload);
+        const localJson = localStorage.getItem(STATE_KEY);
+        if (row.updated_at !== lastStamp && cloudJson !== localJson) {
+          lastStamp = row.updated_at;
           applyingCloud = true;
-          origSetItem(localKey, cloudJson);
+          origSetItem(STATE_KEY, cloudJson);
           applyingCloud = false;
-          if (!sessionStorage.getItem("firin_cloud_reloaded")) {
-            sessionStorage.setItem("firin_cloud_reloaded", "1");
+          if (allowReload && !sessionStorage.getItem("firin_synced_once")) {
+            sessionStorage.setItem("firin_synced_once", "1");
             location.reload();
-            return;
           }
         }
-      } else if (localVal && isAppStateValue(localVal)) {
-        await pushCloud(JSON.parse(localVal));
       }
-      sessionStorage.removeItem("firin_cloud_reloaded");
-    } catch (_) {
-      applyingCloud = false;
-    }
-  }
 
-  async function checkUpdates() {
-    if (isPushing || pushTimer) return;
-    try {
-      const row = await pullCloud();
-      if (!row || !row.updated_at || row.updated_at === lastCloudStamp) return;
-      if (!row.payload || !Object.keys(row.payload).length) return;
+      window.FirinCloud = { pullCloud, pushCloud, syncNow };
 
-      const localKey = resolveStateKey(null);
-      const cloudJson = JSON.stringify(row.payload);
-      if (cloudJson !== localStorage.getItem(localKey)) {
-        lastCloudStamp = row.updated_at;
-        applyingCloud = true;
-        origSetItem(localKey, cloudJson);
-        applyingCloud = false;
-        location.reload();
-      }
-    } catch (_) {
-      applyingCloud = false;
-    }
-  }
-
-  window.FirinCloud = { pullCloud, pushCloud, initialSync, checkUpdates };
-
-  initialSync();
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) checkUpdates();
-  });
-  setInterval(checkUpdates, 20000);
-})();
-</script<script>
-(() => {
-  const SB_URL = "https://gvjigpwvvgigpottessr.supabase.co";
-  const SB_KEY = "sb_publishable_ez32Iab1j-QKOBAjkZJJ-g_EOmurgTm";
-  const SB_ROW_ID = "default";
-  const STATE_KEY = "firin_ankara_state_v4";
-
-  let pushTimer = null;
-  let lastStamp = "";
-  let applyingCloud = false;
-  let isPushing = false;
-
-  const origSetItem = localStorage.setItem.bind(localStorage);
-
-  async function pullCloud() {
-    const r = await fetch(
-      `${SB_URL}/rest/v1/firin_state?id=eq.${encodeURIComponent(SB_ROW_ID)}&select=payload,updated_at`,
-      { headers: { apikey: SB_KEY } }
-    );
-    if (!r.ok) return null;
-    const rows = await r.json();
-    return rows && rows[0] ? rows[0] : null;
-  }
-
-  async function pushCloud(payloadObj) {
-    isPushing = true;
-    try {
-      const stamp = new Date().toISOString();
-      const r = await fetch(`${SB_URL}/rest/v1/firin_state?on_conflict=id`, {
-        method: "POST",
-        headers: {
-          apikey: SB_KEY,
-          "Content-Type": "application/json",
-          Prefer: "resolution=merge-duplicates,return=minimal"
-        },
-        body: JSON.stringify([{ id: SB_ROW_ID, payload: payloadObj, updated_at: stamp }])
-      });
-      if (r.ok) lastStamp = stamp;
-    } finally {
-      setTimeout(() => { isPushing = false; }, 1200);
-    }
-  }
-
-  localStorage.setItem = function(key, value) {
-    origSetItem(key, value);
-    if (applyingCloud || key !== STATE_KEY) return;
-    clearTimeout(pushTimer);
-    pushTimer = setTimeout(async () => {
-      try {
-        await pushCloud(JSON.parse(value));
-      } catch (_) {}
-    }, 500);
-  };
-
-  async function syncNow() {
-    if (isPushing || pushTimer) return;
-    const row = await pullCloud();
-    if (!row || !row.payload || !Object.keys(row.payload).length) return;
-    const cloudJson = JSON.stringify(row.payload);
-    const localJson = localStorage.getItem(STATE_KEY);
-    if (row.updated_at !== lastStamp && cloudJson !== localJson) {
-      lastStamp = row.updated_at;
-      applyingCloud = true;
-      origSetItem(STATE_KEY, cloudJson);
-      applyingCloud = false;
-      location.reload();
-    }
-  }
-
-  window.FirinCloud = { pullCloud, pushCloud, syncNow };
-
-  (async () => {
-    const row = await pullCloud();
-    const localJson = localStorage.getItem(STATE_KEY);
-    if (row && row.payload && Object.keys(row.payload).length) {
-      const cloudJson = JSON.stringify(row.payload);
-      lastStamp = row.updated_at || "";
-      if (cloudJson !== localJson) {
-        applyingCloud = true;
-        origSetItem(STATE_KEY, cloudJson);
-        applyingCloud = false;
-        if (!sessionStorage.getItem("firin_synced_once")) {
-          sessionStorage.setItem("firin_synced_once", "1");
-          location.reload();
-          return;
+      (async () => {
+        await syncNow(true);
+        sessionStorage.removeItem("firin_synced_once");
+        const localJson = localStorage.getItem(STATE_KEY);
+        if (!lastStamp && localJson) {
+          await pushCloud(JSON.parse(localJson));
         }
-      }
-    } else if (localJson) {
-      await pushCloud(JSON.parse(localJson));
-    }
-    sessionStorage.removeItem("firin_synced_once");
-  })();
+      })();
 
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) syncNow();
-  });
-  setInterval(syncNow, 15000);
-})();
-</script>
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) syncNow(false);
+      });
+      setInterval(() => syncNow(false), 15000);
+    })();
+    </script>
 </body>
 </html>
